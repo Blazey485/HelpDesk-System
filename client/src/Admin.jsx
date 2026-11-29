@@ -34,11 +34,14 @@ const AdminPanel = () => {
 		<div className="bg-black">
 			<h1 className="bg-amber-900">ADMIN PANEL</h1>
 
-			<div>
+			<div className="flex flex-wrap items-stretch gap-4">
 				{apiData.map((data) => (
-					<div key={data.ticketId}>
-						<main className="flex bg-purple-50 font-bold text-xl gap-2 flex-col">
-							<div className=" border-2 w-2xl">
+					<div
+						key={data.ticketId}
+						className="w-64"
+					>
+						<section className="flex h-full flex-col bg-purple-500 font-bold text-xl">
+							<div className="flex h-full flex-col gap-2 rounded border-2 p-3">
 								<h2 className="bg-amber-200">
 									{data.forum?.emergancy}
 								</h2>
@@ -54,11 +57,11 @@ const AdminPanel = () => {
 								<h2 className="bg-amber-200">
 									{data.forum?.desc}
 								</h2>
-								<h2 className="bg-amber-200">
+								<h2 className="mt-auto bg-amber-200">
 									{data.forum?.bilde}
 								</h2>
 							</div>
-						</main>
+						</section>
 					</div>
 				))}
 			</div>
