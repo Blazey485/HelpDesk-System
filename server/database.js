@@ -20,9 +20,9 @@ const { ticket } = db
 	.prepare("SELECT COUNT(*) AS ticket FROM tickets")
 	.get();
 
-if (ticket === 10) {
+if (ticket === 0) {
 	const insert = db.prepare(`
-    INSERT INTO tickets (created, sentBy, topic, emergency, description, image)
+    INSERT INTO tickets (created, sent_by, topic, emergency, description, image)
     VALUES (?, ?, ?, ?, ?, ?)
   `);
 

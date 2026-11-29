@@ -16,7 +16,7 @@ app.get("/api", (req, res) => {
 			sentBy: data.sent_by,
 			forum: {
 				topic: data.topic,
-				emergancy: data.emergency,
+				emergency: data.emergency,
 				desc: data.description,
 				bilde: data.image
 			}
