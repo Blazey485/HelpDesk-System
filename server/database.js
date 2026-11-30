@@ -7,6 +7,7 @@ db.exec(
    CREATE TABLE IF NOT EXISTS tickets (
    id INTEGER PRIMARY KEY AUTOINCREMENT,
    created TEXT NOT NULL,
+   fag TEXT NOT NULL,
    sent_by TEXT NOT NULL,
    topic TEXT NOT NULL,
    emergency TEXT NOT NULL,
@@ -22,12 +23,13 @@ const { ticket } = db
 
 if (ticket === 0) {
 	const insert = db.prepare(`
-    INSERT INTO tickets (created, sent_by, topic, emergency, description, image)
+    INSERT INTO tickets (created, fag, sent_by, topic, emergency, description, image)
     VALUES (?, ?, ?, ?, ?, ?)
   `);
 
 	insert.run(
 		"09:20",
+		"epost",
 		"Blazey",
 		"Skjerm",
 		"medium",
