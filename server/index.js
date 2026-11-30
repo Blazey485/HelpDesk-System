@@ -1,40 +1,86 @@
+const db = require("./database");
+
 const express = require("express");
 const app = express();
-const PORT = 65507;
-const getTicketsWithFruits = () => {
-	// Nested array of fruit detail objects under each ticket entry:
-	// tickets -> [ [ { ...fruit }, ... ], [ { ...fruit }, ... ] ]
-	return [
-		[
-			{ id: "f1", name: "Mango", quantity: 2, price: 3.5 },
-			{ id: "f2", name: "Banana", quantity: 6, price: 1.2 }
-		],
-		[
-			{
-				id: "f3",
-				name: "Strawberry",
-				quantity: 1,
-				price: 4.0
-			},
-			{ id: "f4", name: "Apple", quantity: 4, price: 2.4 }
-		]
-	];
-};
+app.use(express.json());
+const PORT = 8080;
 
-app.get("/api", async (req, res) => {
+app.get("/api", (req, res) => {
 	try {
-		const tickets = await getTicketsWithFruits();
+		const rows = db.prepare("SELECT * FROM tickets").all();
+
+		//destructureing the data.
+		const tickets = rows.map((data) => ({
+			ticketId: String(data.id),
+			created: data.created,
+			fag: data.fag,
+			sentBy: data.sent_by,
+			forum: {
+				topic: data.topic,
+				emergency: data.emergency,
+				desc: data.description,
+				bilde: data.image
+			}
+		}));
+
+		//error handle
 		return res.status(200).json({ tickets });
 	} catch (err) {
 		console.error("Failed to load tickets:", err);
-		return res
-			.status(500)
-			.json({ error: "Internal Server Error" });
+		return res.status(500).json({ error: " Server Error" });
+	}
+});
+
+app.post("/api", (req, res) => {
+	try {
+		const {
+			created,
+			sentBy,
+			topic,
+			emergency,
+			desc,
+			bilde
+		} = req.body;
+
+		if (
+			!created ||
+			!sentBy ||
+			!topic ||
+			!emergency ||
+			!desc
+		) {
+			return res.status(400).json({
+				error:
+					"Missing required fields: created, sentBy, topic, emergency, desc"
+			});
+		}
+
+		const insert = db.prepare(`
+			INSERT INTO tickets (created, sent_by, topic, emergency, description, image)
+			VALUES (?, ?, ?, ?, ?, ?)
+		`);
+
+		const result = insert.run(
+			created,
+			sentBy,
+			topic,
+			emergency,
+			desc,
+			bilde ?? null
+		);
+
+		return res.status(201).json({
+			message: "Ticket created",
+			ticketId: String(result.lastInsertRowid)
+		});
+	} catch (err) {
+		console.error("Failed to create ticket:", err);
+		return res.status(500).json({ error: "Server Error" });
 	}
 });
 
 app.listen(PORT, () => {
 	console.log(
-		"Server listening on http://localhost:65507/"
+		`Server listening on http://localhost:${PORT}`
 	);
 });

@@ -7,6 +7,7 @@ import {
   Outlet
 } from "react-router";
 import App from "./App.jsx";
+import AdminPanel from "./Admin.jsx";
 
 
 const RootApp = () => {
