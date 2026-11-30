@@ -9,6 +9,7 @@ db.exec(
    created TEXT NOT NULL,
    fag TEXT NOT NULL,
    sent_by TEXT NOT NULL,
+   epost TEXT NOT NULL,
    topic TEXT NOT NULL,
    emergency TEXT NOT NULL,
    description TEXT NOT NULL,
@@ -23,14 +24,15 @@ const { ticket } = db
 
 if (ticket === 0) {
 	const insert = db.prepare(`
-    INSERT INTO tickets (created, fag, sent_by, topic, emergency, description, image)
-    VALUES (?, ?, ?, ?, ?, ?)
+    INSERT INTO tickets (created, fag, sent_by, epost, topic, emergency, description, image)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
 	insert.run(
 		"09:20",
-		"epost",
+		"Programvare",
 		"Blazey",
+		"blazey@example.com",
 		"Skjerm",
 		"medium",
 		"GREIA IKKE FUNKA KA BOOM",
@@ -38,7 +40,9 @@ if (ticket === 0) {
 	);
 	insert.run(
 		"09:20",
+		"Maskinvare",
 		"Blazey",
+		"blazey@example.com",
 		"Wifi",
 		"medium",
 		"GREIA IKKE FUNKA KA BOOM",
@@ -46,7 +50,9 @@ if (ticket === 0) {
 	);
 	insert.run(
 		"19:20",
+		"Nettverk",
 		"jason",
+		"jason@example.com",
 		"Display",
 		"medium",
 		"GREIA IKKE FUNKA KA BOOM",
@@ -54,7 +60,9 @@ if (ticket === 0) {
 	);
 	insert.run(
 		"19:20",
+		"Support",
 		"jason",
+		"jason@example.com",
 		"Display",
 		"medium",
 		"GREIA IKKE FUNKA KA BOOM",
@@ -62,7 +70,9 @@ if (ticket === 0) {
 	);
 	insert.run(
 		"19:20",
+		"Annet",
 		"jason",
+		"jason@example.com",
 		"Display",
 		"medium",
 		"GREIA IKKE FUNKA KA BOOM",

@@ -43,13 +43,19 @@ const AdminPanel = () => {
 						<section className="flex h-full flex-col bg-purple-500 font-bold text-xl">
 							<div className="flex h-full flex-col gap-2 rounded border-2 p-3">
 								<h2 className="bg-amber-200">
-									{data.forum?.emergancy}
+									{data.forum?.emergency}
 								</h2>
 								<h2 className="bg-amber-200">
 									{data.sentBy}
 								</h2>
 								<h2 className="bg-amber-200">
 									{data.created}
+								</h2>
+								<h2 className="bg-amber-200">
+									{data.fag}
+								</h2>
+								<h2 className="bg-amber-200">
+									{data.epost}
 								</h2>
 								<h2 className="bg-amber-200">
 									{data.forum?.topic}

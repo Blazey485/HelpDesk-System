@@ -14,6 +14,7 @@ app.get("/api", (req, res) => {
 			ticketId: String(data.id),
 			created: data.created,
 			fag: data.fag,
+			epost: data.epost,
 			sentBy: data.sent_by,
 			forum: {
 				topic: data.topic,
@@ -35,7 +36,9 @@ app.post("/api", (req, res) => {
 	try {
 		const {
 			created,
+			fag,
 			sentBy,
+			epost,
 			topic,
 			emergency,
 			desc,
@@ -44,25 +47,29 @@ app.post("/api", (req, res) => {
 
 		if (
 			!created ||
+			!fag ||
 			!sentBy ||
+			!epost ||
 			!topic ||
 			!emergency ||
 			!desc
 		) {
 			return res.status(400).json({
 				error:
-					"Missing required fields: created, sentBy, topic, emergency, desc"
+					"Missing required fields: created, fag, sentBy, epost, topic, emergency, desc"
 			});
 		}
 
 		const insert = db.prepare(`
-			INSERT INTO tickets (created, sent_by, topic, emergency, description, image)
-			VALUES (?, ?, ?, ?, ?, ?)
+			INSERT INTO tickets (created, fag, sent_by, epost, topic, emergency, description, image)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 		`);
 
 		const result = insert.run(
 			created,
+			fag,
 			sentBy,
+			epost,
 			topic,
 			emergency,
 			desc,
