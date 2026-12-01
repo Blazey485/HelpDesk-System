@@ -3,13 +3,14 @@ const db = require("./database");
 const express = require("express");
 const app = express();
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 const PORT = 8080;
 
 app.get("/api", (req, res) => {
 	try {
 		const rows = db.prepare("SELECT * FROM tickets").all();
 
-		//destructureing the data.
+		// Destructuring the data.
 		const tickets = rows.map((data) => ({
 			ticketId: String(data.id),
 			created: data.created,
@@ -24,29 +25,33 @@ app.get("/api", (req, res) => {
 			}
 		}));
 
-		//error handle
+		// Error handle
 		return res.status(200).json({ tickets });
 	} catch (err) {
 		console.error("Failed to load tickets:", err);
-		return res.status(500).json({ error: " Server Error" });
+		return res.status(500).json({ error: "Server Error" });
 	}
 });
 
 app.post("/api", (req, res) => {
 	try {
 		const {
-			created,
+			navn,
 			fag,
-			sentBy,
 			epost,
-			topic,
-			emergency,
-			desc,
+			tema,
+			hastighet,
+			beskrivelse,
 			bilde
 		} = req.body;
 
+		const sentBy = navn?.trim();
+		const topic = tema;
+		const emergency = hastighet;
+		const desc = beskrivelse?.trim();
+		const created = new Date().toISOString();
+
 		if (
-			!created ||
 			!fag ||
 			!sentBy ||
 			!epost ||
@@ -56,7 +61,7 @@ app.post("/api", (req, res) => {
 		) {
 			return res.status(400).json({
 				error:
-					"Missing required fields: created, fag, sentBy, epost, topic, emergency, desc"
+					"Missing required fields: navn, fag, epost, tema, hastighet, beskrivelse"
 			});
 		}
 
@@ -65,7 +70,7 @@ app.post("/api", (req, res) => {
 			VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 		`);
 
-		const result = insert.run(
+		insert.run(
 			created,
 			fag,
 			sentBy,
@@ -76,10 +81,7 @@ app.post("/api", (req, res) => {
 			bilde ?? null
 		);
 
-		return res.status(201).json({
-			message: "Ticket created",
-			ticketId: String(result.lastInsertRowid)
-		});
+		return res.redirect(303, "http://localhost:5173/");
 	} catch (err) {
 		console.error("Failed to create ticket:", err);
 		return res.status(500).json({ error: "Server Error" });
