@@ -33,6 +33,8 @@ function Forum() {
 				    </select>
 
                     <input className="beskrivelse archivo" type="text" placeholder="Beskrivelse på problemet så detaljert som mulig + det du har prøvd"></input>
+
+                    <button className="sendKnapp archivo">Send</button>
                 </div>
             </div>
 
