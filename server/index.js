@@ -36,6 +36,8 @@ app.get("/api", (req, res) => {
 app.post("/api", (req, res) => {
 	try {
 		const {
+
+			// dette er variabler basert på taggen name på select. vi henter de inn her. se linje 31 f.eks
 			navn,
 			fag,
 			epost,
@@ -45,6 +47,7 @@ app.post("/api", (req, res) => {
 			bilde
 		} = req.body;
 
+		//re-assigner de til backend 
 		const sentBy = navn?.trim();
 		const topic = tema;
 		const emergency = hastighet;
