@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import "./App.css";
+import "./Tailwind.css";
 
 const AdminPanel = () => {
 	const [apiData, setApiData] = useState([]);
