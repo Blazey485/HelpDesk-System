@@ -6,7 +6,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 const PORT = 8080;
 
-app.get("/api", (req, res) => {
+app.get("/api/", (req, res) => {
 	try {
 		const rows = db.prepare("SELECT * FROM tickets").all();
 
@@ -32,11 +32,42 @@ app.get("/api", (req, res) => {
 		return res.status(500).json({ error: "Server Error" });
 	}
 });
+app.get("/api/:id", (req, res) => {
+	try {
+		const idPage = db
+			.prepare("SELECT * FROM tickets WHERE id = ?")
+			.get(req.params.id);
+
+		if (!idPage) {
+			return res
+				.status(404)
+				.json({ error: "Ticket not found" });
+		}
+
+		const ticket = {
+			ticketId: String(idPage.id),
+			created: idPage.created,
+			fag: idPage.fag,
+			epost: idPage.epost,
+			sentBy: idPage.sent_by,
+			forum: {
+				topic: idPage.topic,
+				emergency: idPage.emergency,
+				desc: idPage.description,
+				bilde: idPage.image
+			}
+		};
+
+		return res.status(200).json({ ticket });
+	} catch (err) {
+		console.error("Failed to load ticket:", err);
+		return res.status(500).json({ error: "Server Error" });
+	}
+});
 
 app.post("/api", (req, res) => {
 	try {
 		const {
-
 			// dette er variabler basert på taggen name på select. vi henter de inn her. se linje 31 f.eks
 			navn,
 			fag,
@@ -47,7 +78,7 @@ app.post("/api", (req, res) => {
 			bilde
 		} = req.body;
 
-		//re-assigner de til backend 
+		//re-assigner de til backend
 		const sentBy = navn?.trim();
 		const topic = tema;
 		const emergency = hastighet;
