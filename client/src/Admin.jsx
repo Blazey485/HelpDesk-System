@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import "./App.css";
 
 const AdminPanel = () => {
 	const [apiData, setApiData] = useState([]);
@@ -43,28 +44,29 @@ const AdminPanel = () => {
 						<section className="flex h-full flex-col bg-purple-500 font-bold text-xl">
 							<div className="flex h-full flex-col gap-2 rounded border-2 p-3">
 								<h2 className="bg-amber-200">
-									{data.forum?.emergency}
+									Viktig : {data.forum?.emergency}
 								</h2>
 								<h2 className="bg-amber-200">
 									{data.sentBy}
 								</h2>
 								<h2 className="bg-amber-200">
-									{data.created}
+									Laget : {data.created}
 								</h2>
 								<h2 className="bg-amber-200">
-									{data.fag}
+									Fag : {data.fag}
 								</h2>
 								<h2 className="bg-amber-200">
-									{data.epost}
+									epost : {data.epost}
 								</h2>
 								<h2 className="bg-amber-200">
-									{data.forum?.topic}
+									Tema : {data.forum?.topic}
 								</h2>
 								<h2 className="bg-amber-200">
+									Forklaring på problemet :{" "}
 									{data.forum?.desc}
 								</h2>
 								<h2 className="mt-auto bg-amber-200">
-									{data.forum?.bilde}
+									Bilder : {data.forum?.bilde}
 								</h2>
 							</div>
 						</section>

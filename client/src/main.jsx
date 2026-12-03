@@ -19,7 +19,11 @@ const routing = createBrowserRouter([
 		element: <Forum></Forum>
 	},
 	{
-		path: "/app",
+		path: "/Admin",
+		element: <AdminPanel></AdminPanel>
+	},
+	{
+		path: "/login",
 		element: <App></App>
 	}
 ]);
