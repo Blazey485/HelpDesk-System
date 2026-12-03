@@ -2,12 +2,14 @@ body {
     margin: 0;
     padding: 0;
 
-    background-color: #EDEDE9;
+    background-color: #000000;
 }
 
-.archivo {
-  font-family: "Archivo Black", sans-serif;
-  font-weight: 400;
+
+.inter {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
   font-style: normal;
 }
 
@@ -20,7 +22,7 @@ body {
     align-items: center;
 
     font-size: 12vmin;
-    color: #5C4742;
+    color: #FFFFFF;
 }
 
 .logIn {
@@ -104,7 +106,7 @@ body {
 }
 
 .bunn {
-    background-color: white;
+    background-color: #FFFFFF;
     width: 100vw;
     height: 7vh;
 
@@ -113,7 +115,7 @@ body {
     align-items: center;
 
     font-size: 2.4vmin;
-    color: #5C4742;
+    color: #000000;
 }
 
 
@@ -131,9 +133,9 @@ body {
 }
 
 .forumBoks {
-    background-color: #D7D1CA;
+    background-color: #303030;
     width: 77vw;
-    height: 100vh;
+    height: 105vh;
 
     display: flex;
     flex-direction: column;
@@ -141,128 +143,172 @@ body {
     align-items: flex-start;
 
     border-style: solid;
-    border-color: #BEB4A8;
-    border-radius: 3.5vmin;
-    border-width: 0.7vmin;
-
-    box-shadow: 0px 4px 15px rgb(0 0 0 / 0.3);;
-
+    border-radius: 5vmin;
 
     padding-top: 7vh;
     padding-left: 4vw;
 }
 
 .navnBoks {
-    background-color: #FFFFFF;
+    background-color: #464646;
     width: 69.8vw;
     height: 8vh;
 
-    border-style: solid;
-    border-width: 0.7vmin;
+    border-style: none;
     border-radius: 1.6vmin;
-    border-color: #A5978B;
     padding-left: 2vw;
     margin-bottom: 2vw;
 
-    color: #A5978B;
+    color: #FFFFFF;
     font-size: 2.5vmin;
 }
 
 .navnBoks::placeholder {
-    color: #A5978B;
+    color: #FFFFFF;
     font-size: 2.8vmin;
 }
 
 .epostBoks {
-    background-color: #FFFFFF;
+    background-color: #464646;
     width: 69.8vw;
     height: 8vh;
 
-    border-style: solid;
-    border-width: 0.7vmin;
+    border-style: none;
     border-radius: 1.6vmin;
-    border-color: #A5978B;
-
     padding-left: 2vw;
-    margin-bottom: 6vw;
+    margin-bottom: 2vw;
 
-    color: #A5978B;
+    color: #FFFFFF;
     font-size: 2.5vmin;
 }
 
 .epostBoks::placeholder {
-    color: #A5978B;
+    color: #FFFFFF;
     font-size: 2.8vmin;
 }
 
 .fag {
-    background-color: #FFFFFF;
-    width: 72.8vw;
-    height: 10vh;
+    background-color: #464646;
+    width: 71.9vw;
+    height: 8.5vh;
 
-    border-style: solid;
-    border-width: 0.7vmin;
+    border-style: none;
     border-radius: 1.6vmin;
-    border-color: #A5978B;
 
     padding-left: 2vw;
     margin-bottom: 2vw;
 
-    color: #A5978B;
+    color: #FFFFFF;
     font-size: 2.5vmin;
 }
 
 .tema {
-    background-color: #FFFFFF;
-    width: 72.8vw;
-    height: 10vh;
+    background-color: #464646;
+    width: 71.9vw;
+    height: 8.5vh;
 
-    border-style: solid;
-    border-width: 0.7vmin;
+    border-style: none;
     border-radius: 1.6vmin;
-    border-color: #A5978B;
 
     padding-left: 2vw;
     margin-bottom: 2vw;
 
-    color: #A5978B;
+    color: #FFFFFF;
     font-size: 2.5vmin;
 }
 
 .hastighet {
-    background-color: #FFFFFF;
-    width: 72.8vw;
-    height: 10vh;
+    background-color: #464646;
+    width: 71.9vw;
+    height: 8.5vh;
 
-    border-style: solid;
-    border-width: 0.7vmin;
+    border-style: none;
     border-radius: 1.6vmin;
-    border-color: #A5978B;
 
     padding-left: 2vw;
     margin-bottom: 2vw;
 
-    color: #A5978B;
+    color: #FFFFFF;
     font-size: 2.5vmin;
 }
 
 .beskrivelse {
-    background-color: #FFFFFF;
+    background-color: #464646;
     width: 69.8vw;
-    min-height: 16vh;
+    height: 16vh;
 
-    border-style: solid;
-    border-width: 0.7vmin;
+    border-style: none;
     border-radius: 1.6vmin;
-    border-color: #A5978B;
     padding-left: 2vw;
     margin-bottom: 2vw;
 
-    color: #A5978B;
+    color: #FFFFFF;
     font-size: 2.5vmin;
 }
 
 .beskrivelse::placeholder {
-    color: #A5978B;
+    color: #FFFFFF;
     font-size: 2.8vmin;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.fil {
+    background-color: #464646;
+    min-width: 16vw;
+    width: auto;
+    height: 8.8vh;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+
+    border-style: none;
+    border-radius: 1.6vmin;
+    padding-left: 1.5vw;
+    margin-bottom: 2vw;
+
+    color: #FFFFFF;
+    font-size: 2.5vmin;
+}
+
+.fil img {
+    width: 2.5vw;
+    height: auto;
+    aspect-ratio: 1/1;
+}
+
+.fil p {
+    padding-left: 1.3vw;
+}
+
+.filNavn {
+    margin-right: 2vw;
+}
+
+.sendKnapp {
+    background-color: #3C5FB2;
+    width: 17.45vw;
+    height: 8.8vh;
+
+    border-style: none;
+    border-radius: 1.6vmin;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #FFFFFF;
+    font-size: 2.5vmin;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.sendKnapp:active {
+    background-color: #304C8E;
 }
