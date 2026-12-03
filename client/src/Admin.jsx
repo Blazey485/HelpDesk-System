@@ -42,19 +42,23 @@ const AdminPanel = () => {
 						className="w-64"
 					>
 						<section className="flex h-full flex-col bg-purple-500 font-bold text-xl">
-							<div className="flex h-full flex-col gap-2 rounded border-2 p-3">
+							<div className="flex h-full flex-col gap-2 rounded border-2 p-3 w-3xs">
 								<h2 className="bg-amber-200">
 									Viktig : {data.forum?.emergency}
 								</h2>
-								<h2 className="bg-amber-200">
-									{data.sentBy}
-								</h2>
+
 								<h2 className="bg-amber-200">
 									Laget : {data.created}
 								</h2>
+
 								<h2 className="bg-amber-200">
 									Fag : {data.fag}
 								</h2>
+
+								<h2 className="bg-amber-200">
+									Navn : {data.sentBy}
+								</h2>
+
 								<h2 className="bg-amber-200">
 									epost : {data.epost}
 								</h2>
