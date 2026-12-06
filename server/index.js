@@ -50,6 +50,7 @@ app.get("/api/:id", (req, res) => {
 			fag: idPage.fag,
 			epost: idPage.epost,
 			sentBy: idPage.sent_by,
+			status: idPage.status,
 			forum: {
 				topic: idPage.topic,
 				emergency: idPage.emergency,
