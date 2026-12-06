@@ -33,7 +33,7 @@ if (ticket === 0) {
 		"Esport",
 		"Blazey",
 		"blazey@example.com",
-		"",
+		"Ikke Åpnet",
 		"Skjerm",
 		"medium",
 		"GREIA IKKE FUNKA KA BOOM",
