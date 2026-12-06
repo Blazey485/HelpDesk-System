@@ -10,13 +10,14 @@ app.get("/api/", (req, res) => {
 	try {
 		const rows = db.prepare("SELECT * FROM tickets").all();
 
-		// Destructuring the data.
+		// Destructuring the data som vi fikk fra db
 		const tickets = rows.map((data) => ({
 			ticketId: String(data.id),
 			created: data.created,
 			fag: data.fag,
 			epost: data.epost,
 			sentBy: data.sent_by,
+			status: data.status,
 			forum: {
 				topic: data.topic,
 				emergency: data.emergency,
