@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import "./Tailwind.css";
 
 const AdminPanel = () => {
@@ -37,23 +38,33 @@ const AdminPanel = () => {
 	const updateStatus = async (send, id) => {
 		send.preventDefault();
 		const status = send.currentTarget.status.value;
-		const res = await fetch(`/api/${id}`, {
-			method: "PATCH",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({ status })
-		});
-		if (!res.ok) return;
 
-		setApiData((oldCard) =>
-			oldCard.map((newCard) =>
-				newCard.ticketId === id
-					? { ...newCard, statusInfo: status }
-					: newCard
-			)
-		);
+		try {
+			const res = await fetch(`/api/${id}`, {
+				method: "PATCH",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ status })
+			});
+
+			if (!res.ok) return;
+
+			setApiData((oldCard) =>
+				oldCard.map((newCard) =>
+					newCard.ticketId === id
+						? // ...newCard => copy everything in newcard and set it to StatusInfo
+							{ ...newCard, statusInfo: status }
+						: newCard
+				)
+			);
+			toast.success("Status Updated");
+		} catch (err) {
+			console.error("Error updating status:", err);
+			toast.error("Failed to update status");
+		}
 	};
 	return (
 		<div className="bg-black">
+			<Toaster position="bottom-center" />
 			<h1 className="bg-amber-900">ADMIN PANEL</h1>
 
 			<div className="flex flex-wrap items-stretch gap-4">
@@ -101,6 +112,7 @@ const AdminPanel = () => {
 									</h2>
 									<select
 										name="status"
+										className="bg-amber-200"
 										defaultValue={data.statusInfo}
 									>
 										<option value="Ikke Åpnet">
