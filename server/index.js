@@ -102,8 +102,8 @@ app.post("/api", (req, res) => {
 		}
 
 		const insert = db.prepare(`
-		INSERT INTO tickets (created, fag, sent_by, epost, topic, emergency, description, image)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+		INSERT INTO tickets (created, fag, sent_by, epost, status, topic, emergency, description, image)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ? )
 		`);
 
 		insert.run(
@@ -111,6 +111,7 @@ app.post("/api", (req, res) => {
 			fag,
 			sentBy,
 			epost,
+			"Ikke Åpnet",
 			topic,
 			emergency,
 			desc,

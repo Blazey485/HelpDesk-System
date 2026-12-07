@@ -33,6 +33,25 @@ const AdminPanel = () => {
 			);
 		}
 	};
+
+	const updateStatus = async (send, id) => {
+		send.preventDefault();
+		const status = send.currentTarget.status.value;
+		const res = await fetch(`/api/${id}`, {
+			method: "PATCH",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ status })
+		});
+		if (!res.ok) return;
+
+		setApiData((oldCard) =>
+			oldCard.map((newCard) =>
+				newCard.ticketId === id
+					? { ...newCard, statusInfo: status }
+					: newCard
+			)
+		);
+	};
 	return (
 		<div className="bg-black">
 			<h1 className="bg-amber-900">ADMIN PANEL</h1>
@@ -44,11 +63,9 @@ const AdminPanel = () => {
 						className="w-64"
 					>
 						<form
-							name="status"
-							id="status"
-							className="bg-amber-200"
-							method="POST"
-							action="http://localhost:8080/api"
+							onSubmit={(send) =>
+								updateStatus(send, data.ticketId)
+							}
 						>
 							<section className="flex h-full flex-col bg-purple-500 font-bold text-xl">
 								<div className="flex h-full flex-col gap-2 rounded border-2 p-3 w-3xs">
@@ -82,7 +99,10 @@ const AdminPanel = () => {
 									<h2 className="mt-auto bg-amber-200">
 										Bilder : {data.forum?.bilde}
 									</h2>
-									<select>
+									<select
+										name="status"
+										defaultValue={data.statusInfo}
+									>
 										<option value="Ikke Åpnet">
 											Ikke Åpent
 										</option>
