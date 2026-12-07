@@ -6,6 +6,8 @@ const AdminPanel = () => {
 
 	useEffect(() => {
 		fetchAPI();
+		const id = setInterval(fetchAPI, 5000);
+		return () => clearInterval(id);
 	}, []);
 
 	const fetchAPI = async () => {
@@ -31,6 +33,25 @@ const AdminPanel = () => {
 			);
 		}
 	};
+
+	const updateStatus = async (send, id) => {
+		send.preventDefault();
+		const status = send.currentTarget.status.value;
+		const res = await fetch(`/api/${id}`, {
+			method: "PATCH",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ status })
+		});
+		if (!res.ok) return;
+
+		setApiData((oldCard) =>
+			oldCard.map((newCard) =>
+				newCard.ticketId === id
+					? { ...newCard, statusInfo: status }
+					: newCard
+			)
+		);
+	};
 	return (
 		<div className="bg-black">
 			<h1 className="bg-amber-900">ADMIN PANEL</h1>
@@ -41,39 +62,68 @@ const AdminPanel = () => {
 						key={data.ticketId}
 						className="w-64"
 					>
-						<section className="flex h-full flex-col bg-purple-500 font-bold text-xl">
-							<div className="flex h-full flex-col gap-2 rounded border-2 p-3 w-3xs">
-								<h2 className="bg-amber-200">
-									Viktig : {data.forum?.emergency}
-								</h2>
+						<form
+							onSubmit={(send) =>
+								updateStatus(send, data.ticketId)
+							}
+						>
+							<section className="flex h-full flex-col bg-purple-500 font-bold text-xl">
+								<div className="flex h-full flex-col gap-2 rounded border-2 p-3 w-3xs">
+									<h2 className="bg-amber-200">
+										Viktig : {data.forum?.emergency}
+									</h2>
 
-								<h2 className="bg-amber-200">
-									Laget : {data.created}
-								</h2>
+									<h2 className="bg-amber-200">
+										Laget : {data.created}
+									</h2>
 
-								<h2 className="bg-amber-200">
-									Fag : {data.fag}
-								</h2>
+									<h2 className="bg-amber-200">
+										Fag : {data.fag}
+									</h2>
 
-								<h2 className="bg-amber-200">
-									Navn : {data.sentBy}
-								</h2>
+									<h2 className="bg-amber-200">
+										Navn : {data.sentBy}
+									</h2>
 
-								<h2 className="bg-amber-200">
-									epost : {data.epost}
-								</h2>
-								<h2 className="bg-amber-200">
-									Tema : {data.forum?.topic}
-								</h2>
-								<h2 className="bg-amber-200">
-									Forklaring på problemet :{" "}
-									{data.forum?.desc}
-								</h2>
-								<h2 className="mt-auto bg-amber-200">
-									Bilder : {data.forum?.bilde}
-								</h2>
-							</div>
-						</section>
+									<h2 className="bg-amber-200">
+										epost : {data.epost}
+									</h2>
+									<h2 className="bg-amber-200">
+										Tema : {data.forum?.topic}
+									</h2>
+									<h2 className="bg-amber-200">
+										Forklaring på problemet :{" "}
+										{data.forum?.desc}
+									</h2>
+
+									<h2 className="mt-auto bg-amber-200">
+										Bilder : {data.forum?.bilde}
+									</h2>
+									<select
+										name="status"
+										defaultValue={data.statusInfo}
+									>
+										<option value="Ikke Åpnet">
+											Ikke Åpent
+										</option>
+										<option value="Opened">Opened</option>
+										<option value="Working On">
+											Working On
+										</option>
+										<option value="Finished">
+											Finished
+										</option>
+										<option value="Dropped">Dropped</option>
+									</select>
+									<button
+										type="submit"
+										className=" bg-amber-200 text-black font-black cursor-pointer h-15"
+									>
+										Send Inn
+									</button>
+								</div>
+							</section>
+						</form>
 					</div>
 				))}
 			</div>
