@@ -41,39 +41,67 @@ const AdminPanel = () => {
 						key={data.ticketId}
 						className="w-64"
 					>
-						<section className="flex h-full flex-col bg-purple-500 font-bold text-xl">
-							<div className="flex h-full flex-col gap-2 rounded border-2 p-3 w-3xs">
-								<h2 className="bg-amber-200">
-									Viktig : {data.forum?.emergency}
-								</h2>
+						<form
+							name="status"
+							id="status"
+							className="bg-amber-200"
+							method="POST"
+							action="http://localhost:8080/api"
+						>
+							<section className="flex h-full flex-col bg-purple-500 font-bold text-xl">
+								<div className="flex h-full flex-col gap-2 rounded border-2 p-3 w-3xs">
+									<h2 className="bg-amber-200">
+										Viktig : {data.forum?.emergency}
+									</h2>
 
-								<h2 className="bg-amber-200">
-									Laget : {data.created}
-								</h2>
+									<h2 className="bg-amber-200">
+										Laget : {data.created}
+									</h2>
 
-								<h2 className="bg-amber-200">
-									Fag : {data.fag}
-								</h2>
+									<h2 className="bg-amber-200">
+										Fag : {data.fag}
+									</h2>
 
-								<h2 className="bg-amber-200">
-									Navn : {data.sentBy}
-								</h2>
+									<h2 className="bg-amber-200">
+										Navn : {data.sentBy}
+									</h2>
 
-								<h2 className="bg-amber-200">
-									epost : {data.epost}
-								</h2>
-								<h2 className="bg-amber-200">
-									Tema : {data.forum?.topic}
-								</h2>
-								<h2 className="bg-amber-200">
-									Forklaring på problemet :{" "}
-									{data.forum?.desc}
-								</h2>
-								<h2 className="mt-auto bg-amber-200">
-									Bilder : {data.forum?.bilde}
-								</h2>
-							</div>
-						</section>
+									<h2 className="bg-amber-200">
+										epost : {data.epost}
+									</h2>
+									<h2 className="bg-amber-200">
+										Tema : {data.forum?.topic}
+									</h2>
+									<h2 className="bg-amber-200">
+										Forklaring på problemet :{" "}
+										{data.forum?.desc}
+									</h2>
+
+									<h2 className="mt-auto bg-amber-200">
+										Bilder : {data.forum?.bilde}
+									</h2>
+									<select>
+										<option value="ikkeÅpnet">
+											Ikke Åpent
+										</option>
+										<option value="Opened">Opened</option>
+										<option value="working_on">
+											Working On
+										</option>
+										<option value="Finished">
+											Finished
+										</option>
+										<option value="dropped">Dropped</option>
+									</select>
+									<button
+										type="submit"
+										className=" bg-amber-200 text-black font-black cursor-pointer h-15"
+									>
+										Send Inn
+									</button>
+								</div>
+							</section>
+						</form>
 					</div>
 				))}
 			</div>

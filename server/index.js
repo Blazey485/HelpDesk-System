@@ -17,7 +17,7 @@ app.get("/api/", (req, res) => {
 			fag: data.fag,
 			epost: data.epost,
 			sentBy: data.sent_by,
-			status: data.status,
+			statusInfo: data.status,
 			forum: {
 				topic: data.topic,
 				emergency: data.emergency,
@@ -51,7 +51,7 @@ app.get("/api/:id", (req, res) => {
 			fag: idPage.fag,
 			epost: idPage.epost,
 			sentBy: idPage.sent_by,
-			status: idPage.status,
+			statusInfo: idPage.status,
 			forum: {
 				topic: idPage.topic,
 				emergency: idPage.emergency,
@@ -70,7 +70,7 @@ app.get("/api/:id", (req, res) => {
 app.post("/api", (req, res) => {
 	try {
 		const {
-			// dette er variabler basert på taggen name på select. vi henter de inn her. se linje 31 f.eks
+			// dette er variabler basert på taggen name på select. vi henter de inn her. se linje 31 f.eks inne på forum
 			navn,
 			fag,
 			epost,
@@ -80,7 +80,10 @@ app.post("/api", (req, res) => {
 			bilde
 		} = req.body;
 
+		const { status } = req.body;
+
 		//re-assigner de til backend
+		const statusInfo = status;
 		const sentBy = navn?.trim();
 		const topic = tema;
 		const emergency = hastighet;
@@ -92,6 +95,7 @@ app.post("/api", (req, res) => {
 			!sentBy ||
 			!epost ||
 			!topic ||
+			!status ||
 			!emergency ||
 			!desc
 		) {
@@ -102,8 +106,8 @@ app.post("/api", (req, res) => {
 		}
 
 		const insert = db.prepare(`
-			INSERT INTO tickets (created, fag, sent_by, epost, topic, emergency, description, image)
-			VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+			INSERT INTO tickets (created, fag, sent_by, epost, status, topic, emergency, description, image)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
 		`);
 
 		insert.run(
@@ -111,6 +115,7 @@ app.post("/api", (req, res) => {
 			fag,
 			sentBy,
 			epost,
+			statusInfo,
 			topic,
 			emergency,
 			desc,
