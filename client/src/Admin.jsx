@@ -51,7 +51,8 @@ const AdminPanel = () => {
 			setApiData((oldCard) =>
 				oldCard.map((newCard) =>
 					newCard.ticketId === id
-						? { ...newCard, statusInfo: status }
+						? // ...newCard => copy everything in newcard and set it to StatusInfo
+							{ ...newCard, statusInfo: status }
 						: newCard
 				)
 			);
