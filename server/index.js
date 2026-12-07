@@ -80,10 +80,7 @@ app.post("/api", (req, res) => {
 			bilde
 		} = req.body;
 
-		const { status } = req.body;
-
 		//re-assigner de til backend
-		const statusInfo = status;
 		const sentBy = navn?.trim();
 		const topic = tema;
 		const emergency = hastighet;
@@ -95,7 +92,6 @@ app.post("/api", (req, res) => {
 			!sentBy ||
 			!epost ||
 			!topic ||
-			!status ||
 			!emergency ||
 			!desc
 		) {
@@ -106,8 +102,8 @@ app.post("/api", (req, res) => {
 		}
 
 		const insert = db.prepare(`
-			INSERT INTO tickets (created, fag, sent_by, epost, status, topic, emergency, description, image)
-			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+		INSERT INTO tickets (created, fag, sent_by, epost, status, topic, emergency, description, image)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
 		`);
 
 		insert.run(
@@ -115,7 +111,6 @@ app.post("/api", (req, res) => {
 			fag,
 			sentBy,
 			epost,
-			statusInfo,
 			topic,
 			emergency,
 			desc,
@@ -127,6 +122,36 @@ app.post("/api", (req, res) => {
 		console.error("Failed to create ticket:", err);
 		return res.status(500).json({ error: "Server Error" });
 	}
+});
+
+app.patch("/api/:id", (req, res) => {
+	const { status } = req.body;
+	const allowed = [
+		"Ikke Åpnet",
+		"Opened",
+		"Working On",
+		"Finished",
+		"Dropped"
+	];
+
+	if (!allowed.includes(status)) {
+		return res
+			.status(400)
+			.json({ error: "invalid status" });
+	}
+
+	const newStatus = db
+		.prepare("UPDATE tickets SET status = ? WHERE id = ?")
+		.run(status, req.params.id);
+
+	if (XPathResult.changes === 0) {
+		return res
+			.status(404)
+			.json({ error: "ticket not found" });
+	}
+	return res
+		.status(200)
+		.json({ ticketId: req.params.id, statusInfo: status });
 });
 
 app.listen(PORT, () => {

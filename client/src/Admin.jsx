@@ -6,6 +6,8 @@ const AdminPanel = () => {
 
 	useEffect(() => {
 		fetchAPI();
+		const id = setInterval(fetchAPI, 5000);
+		return () => clearInterval(id);
 	}, []);
 
 	const fetchAPI = async () => {
