@@ -102,8 +102,8 @@ app.post("/api", (req, res) => {
 		}
 
 		const insert = db.prepare(`
-		INSERT INTO tickets (created, fag, sent_by, epost, status, topic, emergency, description, image)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+		INSERT INTO tickets (created, fag, sent_by, epost, topic, emergency, description, image)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 		`);
 
 		insert.run(
@@ -144,7 +144,7 @@ app.patch("/api/:id", (req, res) => {
 		.prepare("UPDATE tickets SET status = ? WHERE id = ?")
 		.run(status, req.params.id);
 
-	if (XPathResult.changes === 0) {
+	if (newStatus.changes === 0) {
 		return res
 			.status(404)
 			.json({ error: "ticket not found" });

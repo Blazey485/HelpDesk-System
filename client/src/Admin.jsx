@@ -83,17 +83,17 @@ const AdminPanel = () => {
 										Bilder : {data.forum?.bilde}
 									</h2>
 									<select>
-										<option value="ikkeÅpnet">
+										<option value="Ikke Åpnet">
 											Ikke Åpent
 										</option>
 										<option value="Opened">Opened</option>
-										<option value="working_on">
+										<option value="Working On">
 											Working On
 										</option>
 										<option value="Finished">
 											Finished
 										</option>
-										<option value="dropped">Dropped</option>
+										<option value="Dropped">Dropped</option>
 									</select>
 									<button
 										type="submit"
