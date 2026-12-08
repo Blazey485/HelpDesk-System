@@ -1,5 +1,3 @@
-
-
 const express = require("express");
 const db = require("../database");
 
@@ -85,7 +83,9 @@ router.post("/", (req, res) => {
 		const topic = tema;
 		const emergency = hastighet;
 		const desc = beskrivelse?.trim();
-		const created = new Date().toISOString();
+		const created = new Date().toLocaleString("en-GB", {
+			timeZone: "Europe/Helsinki"
+		});
 
 		if (
 			!fag ||
