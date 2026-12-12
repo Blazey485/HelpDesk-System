@@ -14,7 +14,7 @@ db.exec(
    topic TEXT NOT NULL,
    emergency TEXT NOT NULL,
    description TEXT NOT NULL,
-   image TEXT
+   image BLOB NOT NULL
    )   
 `
 );

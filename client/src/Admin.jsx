@@ -29,7 +29,7 @@ const AdminPanel = () => {
 			setApiData(json.tickets);
 		} catch (err) {
 			console.log(
-				"myslkket for å skaffe dataene, error kode",
+				"myslkket for å skaffe dataene, error kode. Venglist kontakt oss på github eller discord.",
 				err
 			);
 		}
@@ -56,7 +56,7 @@ const AdminPanel = () => {
 						: newCard
 				)
 			);
-			toast.success("Status Updated");
+			toast.success("Status oppdatert");
 		} catch (err) {
 			console.error("Error updating status:", err);
 			toast.error("Failed to update status");
