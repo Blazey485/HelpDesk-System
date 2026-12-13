@@ -1,5 +1,7 @@
 const express = require("express");
 const db = require("../database");
+const multer = require("multer");
+const upload = multer({ storage: multer.memoryStorage() });
 
 const router = express.Router();
 
@@ -65,7 +67,7 @@ router.get("/:id", (req, res) => {
 	}
 });
 
-router.post("/", (req, res) => {
+router.post("/", upload.array("bilde"), (req, res) => {
 	try {
 		const {
 			// dette er variabler basert på taggen name på select. vi henter de inn her. se linje 31 f.eks inne på forum
