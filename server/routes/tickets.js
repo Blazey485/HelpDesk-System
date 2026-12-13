@@ -56,7 +56,7 @@ router.get("/:id", (req, res) => {
 				topic: idPage.topic,
 				emergency: idPage.emergency,
 				desc: idPage.description,
-				bilde: idPage.image
+				bilde: [idPage.image]
 			}
 		};
 
@@ -67,7 +67,7 @@ router.get("/:id", (req, res) => {
 	}
 });
 
-router.post("/", upload.array("bilde"), (req, res) => {
+router.post("/", (req, res) => {
 	try {
 		const {
 			// dette er variabler basert på taggen name på select. vi henter de inn her. se linje 31 f.eks inne på forum
