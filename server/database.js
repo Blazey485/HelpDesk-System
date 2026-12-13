@@ -1,3 +1,4 @@
+const { readFile } = require("node:fs");
 const { DatabaseSync } = require("node:sqlite");
 
 const db = new DatabaseSync("tickets.db");
@@ -37,7 +38,7 @@ if (ticket === 0) {
 		"Skjerm",
 		"medium",
 		"GREIA IKKE FUNKA KA BOOM",
-		"img.png"
+		"imagelmk"
 	);
 }
 
