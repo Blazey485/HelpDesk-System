@@ -1,13 +1,34 @@
 import { useState } from "react"; // Funkjson som lar nettsiden lagre info og oppdatere nettsiden når infoen endrer seg
 import paperclip from "../../Bilder/paperclip.svg";
-
-
+import toast, { Toaster } from "react-hot-toast";
 
 const Forum = () => {
-    const [filer, setFiler] = useState([]);
-  
+	const [filer, setFiler] = useState([]);
+
+	const updateStatus = async (send) => {
+		send.preventDefault();
+		const formData = new FormData(send.currentTarget);
+
+		try {
+			const res = await fetch("http://localhost:8080/api", {
+				method: "POST",
+				body: formData
+			});
+			if (!res.ok) throw new Error("Request failed");
+
+			toast.success("Takk for å sende skjemaet!");
+		} catch (err) {
+			console.error(err);
+			toast.error(
+				"Vennligst ta kontakt med oss, noe gikk galt."
+			);
+		}
+	};
+
 	return (
 		<div>
+			<Toaster position="bottom-center" />
+
 			<div className="tittel">
 				<p className="inter">Navn og skole e-post</p>
 			</div>
@@ -17,6 +38,7 @@ const Forum = () => {
 					method="POST"
 					action="http://localhost:8080/api"
 					className="forumBoks"
+					onSubmit={(send) => updateStatus(send)}
 				>
 					<input
 						className="navnBoks inter"
@@ -33,13 +55,19 @@ const Forum = () => {
 						required
 					/>
 
-					<select className="fag inter" name="fag">
+					<select
+						className="fag inter"
+						name="fag"
+					>
 						<option value="fag">Fag</option>
 						<option value="esport">E-sport</option>
 						<option value=".">.</option>
 					</select>
 
-					<select className="tema inter" name="tema">
+					<select
+						className="tema inter"
+						name="tema"
+					>
 						<option value="tema">Tema</option>
 						<option value="PC&Maskinvare">
 							PC &amp; Maskinvare
@@ -64,7 +92,10 @@ const Forum = () => {
 						</option>
 					</select>
 
-					<select className="hastighet inter" name="hastighet">
+					<select
+						className="hastighet inter"
+						name="hastighet"
+					>
 						<option value="Hastighet">Hastighet</option>
 						<option value="lav">Lav</option>
 						<option value="middels">Middels</option>
@@ -73,31 +104,37 @@ const Forum = () => {
 
 					<input
 						className="beskrivelse inter"
-    				name="beskrivelse"
-
+						name="beskrivelse"
 						type="text"
 						placeholder="Beskrivelse på problemet så detaljert som mulig + det du har prøvd"
 						required
 					/>
 
-                    <label htmlFor="fileUpload" className="fil">
-                        <img src={paperclip}></img>
-                        <p className="inter">Last opp bilder</p>
-                        {filer.map((fil, index) => (
-                            <p className="inter filNavn" key={index}>
-                                {fil.name}
-                            </p>
-                        ))}
-                    </label>
+					<label
+						htmlFor="fileUpload"
+						className="fil"
+					>
+						<img src={paperclip}></img>
+						<p className="inter">Last opp bilder</p>
+						{filer.map((fil, index) => (
+							<p
+								className="inter filNavn"
+								key={index}
+							>
+								{fil.name}
+							</p>
+						))}
+					</label>
 
-
-                    <input 
-                        type="file" 
-                        id="fileUpload"
-                        accept="image/*" // Aksepterer alle typer bilder
-                        multiple
-                        onChange={(e) => setFiler(Array.from(e.target.files))}
-                    ></input>
+					<input
+						type="file"
+						id="fileUpload"
+						accept="image/*" // Aksepterer alle typer bilder
+						multiple
+						onChange={(e) =>
+							setFiler(Array.from(e.target.files))
+						}
+					></input>
 
 					<button
 						className="sendKnapp inter"
@@ -113,7 +150,6 @@ const Forum = () => {
 					Nettside laget av Niksan og Zulihan 2IMIT
 				</p>
 			</div>
-
 		</div>
 	);
 };
