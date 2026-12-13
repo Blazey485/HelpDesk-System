@@ -20,20 +20,27 @@ function Forum() {
 						className="navnBoks inter"
 						type="text"
 						placeholder="Navn og etternavn"
+                        required
 					/>
 					<input
 						className="epostBoks inter"
 						type="email"
 						placeholder="Skole e-post"
+                        required
+
 					/>
 
-					<select className="fag inter">
+					<select className="fag inter" 
+                        required
+                    >
 						<option value="fag">Fag</option>
 						<option value="esport">E-sport</option>
 						<option value=".">.</option>
 					</select>
 
-					<select className="tema inter">
+					<select className="tema inter"
+                        required
+                    >
 						<option value="tema">Tema</option>
 						<option value="PC&Maskinvare">
 							PC & Maskinvare
@@ -58,7 +65,9 @@ function Forum() {
 						</option>
 					</select>
 
-					<select className="hastighet inter">
+					<select className="hastighet inter"
+                        required
+                    >
 						<option value="Hastighet">Hastighet</option>
 						<option value="lav">Lav</option>
 						<option value="middels">Middels</option>
@@ -66,29 +75,42 @@ function Forum() {
 					</select>
 
 					<input
+                        required
+
 						className="beskrivelse inter"
 						type="text"
 						placeholder="Beskrivelse på problemet så detaljert som mulig + det du har prøvd"
 					></input>
 
-                    <label htmlFor="fileUpload" className="fil">
-                        <img src={paperclip}></img>
-                        <p className="inter">Last opp bilder</p>
+                    <div className="filKnappBoks">
+                        <label htmlFor="fileUpload" className="fil">
+                            <img src={paperclip}></img>
+                            <p className="inter">Last opp bilder</p>
+                        </label>
+
+
+                        <input 
+                      
+                            required  
+                            type="file" 
+                            id="fileUpload"
+                            accept="image/*" // Aksepterer alle typer bilder
+                            multiple
+                            onChange={(e) => {
+                                setFiler((gamleFiler) => [
+                                    ...gamleFiler,
+                                    ...Array.from(e.target.files)
+                                ]);
+                            }}
+                        ></input>
+
                         {filer.map((fil, index) => (
                             <p className="inter filNavn" key={index}>
                                 {fil.name}
                             </p>
                         ))}
-                    </label>
+                    </div>
 
-
-                    <input 
-                        type="file" 
-                        id="fileUpload"
-                        accept="image/*" // Aksepterer alle typer bilder
-                        multiple
-                        onChange={(e) => setFiler(Array.from(e.target.files))}
-                    ></input>
 
 					<button
 						className="sendKnapp inter"
