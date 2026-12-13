@@ -10,7 +10,7 @@ const Forum = () => {
 		const formData = new FormData(send.currentTarget);
 
 		try {
-			const res = await fetch("http://localhost:8080/api", {
+			const res = await fetch("/api", {
 				method: "POST",
 				body: formData
 			});
@@ -128,6 +128,7 @@ const Forum = () => {
 
 					<input
 						type="file"
+						name="bilde"
 						id="fileUpload"
 						accept="image/*" // Aksepterer alle typer bilder
 						multiple
