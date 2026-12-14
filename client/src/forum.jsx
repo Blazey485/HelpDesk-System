@@ -14,7 +14,7 @@ const Forum = () => {
 				method: "POST",
 				body: formData
 			});
-			if (!res.ok) throw new Error("Request failed");
+			if (!res.ok) throw new Error("feil med frontend. ");
 
 			toast.success("Takk for å sende skjemaet!");
 		} catch (err) {
@@ -35,8 +35,6 @@ const Forum = () => {
 
 			<div className="forumSection">
 				<form
-					method="POST"
-					action="http://localhost:8080/api"
 					className="forumBoks"
 					onSubmit={(send) => updateStatus(send)}
 				>

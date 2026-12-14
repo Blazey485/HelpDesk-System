@@ -67,7 +67,7 @@ router.get("/:id", (req, res) => {
 	}
 });
 
-router.post("/", (req, res) => {
+router.post("/", upload.array("bilde"), (req, res) => {
 	try {
 		const {
 			// dette er variabler basert på taggen name på select. vi henter de inn her. se linje 31 f.eks inne på forum
@@ -76,9 +76,13 @@ router.post("/", (req, res) => {
 			epost,
 			tema,
 			hastighet,
-			beskrivelse,
-			bilde
+			beskrivelse
 		} = req.body;
+
+		const image = (req.files ?? [])
+			.filter((images) => images.size > 0)
+			.map((images) => images.originalname)
+			.join(", ");
 
 		//re-assigner de til backend
 		const sentBy = navn?.trim();
@@ -121,10 +125,12 @@ router.post("/", (req, res) => {
 			topic,
 			emergency,
 			desc,
-			bilde ?? null
+			image ?? null
 		);
 
-		return res.redirect(303, "http://localhost:5173/");
+		return res
+			.status(201)
+			.json({ message: "ticket created" });
 	} catch (err) {
 		console.error("Failed to create ticket:", err);
 		return res.status(500).json({ error: "Server Error" });

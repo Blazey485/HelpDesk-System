@@ -46,7 +46,8 @@ const AdminPanel = () => {
 				body: JSON.stringify({ status })
 			});
 
-			if (!res.ok) return;
+			if (!res.ok)
+				throw new Error("Opps feil med å poste ");
 
 			setApiData((oldCard) =>
 				oldCard.map((newCard) =>
@@ -65,7 +66,7 @@ const AdminPanel = () => {
 	return (
 		<div className="bg-black">
 			<Toaster position="bottom-center" />
-			<h1 className="bg-amber-900">ADMIN PANEL</h1>
+			<h1 className="bg-orange-400">ADMIN PANEL</h1>
 
 			<div className="flex flex-wrap items-stretch gap-4">
 				{apiData.map((data) => (
@@ -78,7 +79,7 @@ const AdminPanel = () => {
 								updateStatus(send, data.ticketId)
 							}
 						>
-							<section className="flex h-full flex-col bg-purple-500 font-bold text-xl">
+							<section className="flex h-full flex-col bg-blue-500 font-bold text-xl">
 								<div className="flex h-full flex-col gap-2 rounded border-2 p-3 w-3xs">
 									<h2 className="bg-amber-200">
 										Viktig : {data.forum?.emergency}
