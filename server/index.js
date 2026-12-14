@@ -7,7 +7,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use("/api", require("./routes/tickets"));
+app.use("/api", require("./routes/get"));
 app.use("/api", require("./routes/post"));
 app.use("/api", require("./routes/patch"));
 
