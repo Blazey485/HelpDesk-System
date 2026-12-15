@@ -1,65 +1,75 @@
 import { useState } from "react"; // Funkjson som lar nettsiden lagre info og oppdatere nettsiden når infoen endrer seg
 import paperclip from "../../Bilder/paperclip.svg";
-
-
+import toast, { Toaster } from "react-hot-toast";
 
 const Forum = () => {
-    const [filer, setFiler] = useState([]);
-  
+	const [filer, setFiler] = useState([]);
+
+	const updateStatus = async (send) => {
+		send.preventDefault();
+		const formData = new FormData(send.currentTarget);
+
+		try {
+			const res = await fetch("/api", {
+				method: "POST",
+				body: formData
+			});
+			if (!res.ok) throw new Error("feil med frontend. ");
+
+			toast.success("Takk for å sende skjemaet!");
+		} catch (err) {
+			console.error(err);
+			toast.error(
+				"Vennligst ta kontakt med oss, noe gikk galt."
+			);
+		}
+	};
+
 	return (
 		<div>
+			<Toaster position="bottom-center" />
+
 			<div className="tittel">
 				<p className="inter">Navn og skole e-post</p>
 			</div>
 
 			<div className="forumSection">
 				<form
-					method="POST"
-					action="http://localhost:8080/api"
 					className="forumBoks"
+					onSubmit={(send) => updateStatus(send)}
 				>
 					<input
 						className="navnBoks inter"
 						type="text"
 						name="navn"
 						placeholder="Navn og etternavn"
-<<<<<<< HEAD
-                        required
-=======
 						required
->>>>>>> 42bd60fe5c0285f61777a877178b44a8709af5e9
 					/>
 					<input
 						className="epostBoks inter"
 						type="email"
 						name="epost"
 						placeholder="Skole e-post"
-<<<<<<< HEAD
-                        required
-
-					/>
-
-					<select className="fag inter" 
-                        required
-                    >
-=======
 						required
 					/>
 
-					<select className="fag inter" name="fag">
->>>>>>> 42bd60fe5c0285f61777a877178b44a8709af5e9
+
+					<select
+						className="fag inter"
+						name="fag"
+					>
+
 						<option value="fag">Fag</option>
 						<option value="esport">E-sport</option>
-						<option value=".">.</option>
 					</select>
 
-<<<<<<< HEAD
-					<select className="tema inter"
-                        required
-                    >
-=======
-					<select className="tema inter" name="tema">
->>>>>>> 42bd60fe5c0285f61777a877178b44a8709af5e9
+
+
+					<select
+						className="tema inter"
+						name="tema"
+					>
+
 						<option value="tema">Tema</option>
 						<option value="PC&Maskinvare">
 							PC &amp; Maskinvare
@@ -84,13 +94,12 @@ const Forum = () => {
 						</option>
 					</select>
 
-<<<<<<< HEAD
-					<select className="hastighet inter"
-                        required
-                    >
-=======
-					<select className="hastighet inter" name="hastighet">
->>>>>>> 42bd60fe5c0285f61777a877178b44a8709af5e9
+
+
+					<select className="hastighet inter" 
+name="hastighet" 
+             required>
+
 						<option value="Hastighet">Hastighet</option>
 						<option value="lav">Lav</option>
 						<option value="middels">Middels</option>
@@ -101,42 +110,38 @@ const Forum = () => {
                         required
 
 						className="beskrivelse inter"
-    				name="beskrivelse"
-
+						name="beskrivelse"
 						type="text"
 						placeholder="Beskrivelse på problemet så detaljert som mulig + det du har prøvd"
 						required
 					/>
 
-                    <div className="filKnappBoks">
-                        <label htmlFor="fileUpload" className="fil">
-                            <img src={paperclip}></img>
-                            <p className="inter">Last opp bilder</p>
-                        </label>
+					<label
+						htmlFor="fileUpload"
+						className="fil"
+					>
+						<img src={paperclip}></img>
+						<p className="inter">Last opp bilder</p>
+						{filer.map((fil, index) => (
+							<p
+								className="inter filNavn"
+								key={index}
+							>
+								{fil.name}
+							</p>
+						))}
+					</label>
 
-
-                        <input 
-                      
-                            required  
-                            type="file" 
-                            id="fileUpload"
-                            accept="image/*" // Aksepterer alle typer bilder
-                            multiple
-                            onChange={(e) => {
-                                setFiler((gamleFiler) => [
-                                    ...gamleFiler,
-                                    ...Array.from(e.target.files)
-                                ]);
-                            }}
-                        ></input>
-
-                        {filer.map((fil, index) => (
-                            <p className="inter filNavn" key={index}>
-                                {fil.name}
-                            </p>
-                        ))}
-                    </div>
-
+					<input
+						type="file"
+						name="bilde"
+						id="fileUpload"
+						accept="image/*" // Aksepterer alle typer bilder
+						multiple
+						onChange={(e) =>
+							setFiler(Array.from(e.target.files))
+						}
+					></input>
 
 					<button
 						className="sendKnapp inter"
@@ -152,7 +157,6 @@ const Forum = () => {
 					Nettside laget av Niksan og Zulihan 2IMIT
 				</p>
 			</div>
-
 		</div>
 	);
 };
