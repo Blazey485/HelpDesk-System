@@ -53,19 +53,23 @@ const Forum = () => {
 						required
 					/>
 
+
 					<select
 						className="fag inter"
 						name="fag"
 					>
+
 						<option value="fag">Fag</option>
 						<option value="esport">E-sport</option>
-						<option value=".">.</option>
 					</select>
+
+
 
 					<select
 						className="tema inter"
 						name="tema"
 					>
+
 						<option value="tema">Tema</option>
 						<option value="PC&Maskinvare">
 							PC &amp; Maskinvare
@@ -90,10 +94,12 @@ const Forum = () => {
 						</option>
 					</select>
 
-					<select
-						className="hastighet inter"
-						name="hastighet"
-					>
+
+
+					<select className="hastighet inter" 
+name="hastighet" 
+             required>
+
 						<option value="Hastighet">Hastighet</option>
 						<option value="lav">Lav</option>
 						<option value="middels">Middels</option>
@@ -101,6 +107,8 @@ const Forum = () => {
 					</select>
 
 					<input
+                        required
+
 						className="beskrivelse inter"
 						name="beskrivelse"
 						type="text"
