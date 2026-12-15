@@ -55,7 +55,7 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
 		const emergency = hastighet;
 		const desc = beskrivelse?.trim();
 		const created = new Date().toLocaleString("en-GB", {
-			timeZone: "Europe/Helsinki",
+			timeZone: "Europe/Oslo",
 			day: "2-digit",
 			month: "2-digit",
 			year: "2-digit",
