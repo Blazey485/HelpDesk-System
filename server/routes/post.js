@@ -1,11 +1,33 @@
 const express = require("express");
 const db = require("../database");
+
 const multer = require("multer");
-const upload = multer({ storage: multer.memoryStorage() });
+
+const storage = multer.memoryStorage({
+	destination: (req, file, cb) => {
+		cb(null, db.image);
+	},
+	filename: (req, file, cb) => {
+		cb(null, Date.now() + "-" + file.originalname);
+	}
+});
+const upload = multer({
+	dest: db.image,
+	fileFilter: (req, file, cb) => {
+		if (file.mimetype.startsWith("image/")) {
+			cb(null, true);
+		} else {
+			cb(new Error())(
+				"venligst bare legge inn bilder. som er støttet.",
+				false
+			);
+		}
+	}
+});
 
 const postJs = express.Router();
 
-postJs.post("/", upload.array("bilde"), (req, res) => {
+postJs.post("/", upload.array("bilde", 5), (req, res) => {
 	try {
 		const {
 			// dette er variabler basert på taggen name på select. vi henter de inn her. se linje 31 f.eks inne på forum
