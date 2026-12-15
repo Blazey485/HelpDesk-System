@@ -2,4 +2,9 @@
 .postman/
 
 
-.uploads/
+
+uploads/*
+!uploads/.gitkeep
+
+
+.postman/*
