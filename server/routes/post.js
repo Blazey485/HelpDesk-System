@@ -3,23 +3,28 @@ const db = require("../database");
 
 const multer = require("multer");
 
-const storage = multer.memoryStorage({
+const storage = multer.diskStorage({
 	destination: (req, file, cb) => {
-		cb(null, db.image);
+		cb(null, "uploads/");
 	},
 	filename: (req, file, cb) => {
-		cb(null, Date.now() + "-" + file.originalname);
+		cb(
+			null,
+			Date.now() + "-" + file.originalname.substring(0, 7)
+		);
 	}
 });
 const upload = multer({
-	dest: db.image,
+	storage: storage,
+	// limits: { fileSize: 6144 * 6144 },
 	fileFilter: (req, file, cb) => {
 		if (file.mimetype.startsWith("image/")) {
 			cb(null, true);
 		} else {
-			cb(new Error())(
-				"venligst bare legge inn bilder. som er støttet.",
-				false
+			cb(
+				new Error(
+					"venligst bare legge inn bilder som er støttet."
+				)
 			);
 		}
 	}
