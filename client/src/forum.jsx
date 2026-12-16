@@ -59,7 +59,6 @@ const Forum = () => {
 					>
 						<option value="fag">Fag</option>
 						<option value="esport">E-sport</option>
-						<option value=".">.</option>
 					</select>
 
 					<select
@@ -93,6 +92,7 @@ const Forum = () => {
 					<select
 						className="hastighet inter"
 						name="hastighet"
+						required
 					>
 						<option value="Hastighet">Hastighet</option>
 						<option value="lav">Lav</option>
@@ -101,11 +101,11 @@ const Forum = () => {
 					</select>
 
 					<input
+						required
 						className="beskrivelse inter"
 						name="beskrivelse"
 						type="text"
 						placeholder="Beskrivelse på problemet så detaljert som mulig + det du har prøvd"
-						required
 					/>
 
 					<label
