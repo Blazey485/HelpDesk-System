@@ -65,7 +65,16 @@ const AdminPanel = () => {
 	};
 	return (
 		<div className="bg-black">
-			<Toaster position="bottom-center" />
+			<Toaster
+				position="bottom-center"
+				toastOptions={{
+					style: {
+						background: "#27272a",
+						color: "#f4f4f5",
+						border: "1px solid #3f3f46"
+					}
+				}}
+			 />
 			<h1 className="bg-orange-400">ADMIN PANEL</h1>
 
 			<div className="flex flex-wrap items-stretch gap-4">
