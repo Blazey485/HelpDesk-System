@@ -49,7 +49,7 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
 			.map((images) => images.filename)
 			.join(", ");
 
-		const imageJSON = JSON.stringify(filenames);
+		const imageJSON = JSON.stringify(fileNames);
 
 		//re-assigner de til backend
 		const sentBy = navn?.trim();
