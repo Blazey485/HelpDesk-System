@@ -23,43 +23,23 @@ const Forum = () => {
 						type="text"
 						name="navn"
 						placeholder="Navn og etternavn"
-<<<<<<< HEAD
-                        required
-=======
 						required
->>>>>>> 42bd60fe5c0285f61777a877178b44a8709af5e9
 					/>
 					<input
 						className="epostBoks inter"
 						type="email"
 						name="epost"
 						placeholder="Skole e-post"
-<<<<<<< HEAD
-                        required
-
-					/>
-
-					<select className="fag inter" 
-                        required
-                    >
-=======
 						required
 					/>
 
-					<select className="fag inter" name="fag">
->>>>>>> 42bd60fe5c0285f61777a877178b44a8709af5e9
+					<select className="fag inter" name="fag" required>
 						<option value="fag">Fag</option>
 						<option value="esport">E-sport</option>
 						<option value=".">.</option>
 					</select>
 
-<<<<<<< HEAD
-					<select className="tema inter"
-                        required
-                    >
-=======
-					<select className="tema inter" name="tema">
->>>>>>> 42bd60fe5c0285f61777a877178b44a8709af5e9
+					<select className="tema inter" name="tema" required>
 						<option value="tema">Tema</option>
 						<option value="PC&Maskinvare">
 							PC &amp; Maskinvare
@@ -84,13 +64,7 @@ const Forum = () => {
 						</option>
 					</select>
 
-<<<<<<< HEAD
-					<select className="hastighet inter"
-                        required
-                    >
-=======
-					<select className="hastighet inter" name="hastighet">
->>>>>>> 42bd60fe5c0285f61777a877178b44a8709af5e9
+					<select className="hastighet inter" name="hastighet" required>
 						<option value="Hastighet">Hastighet</option>
 						<option value="lav">Lav</option>
 						<option value="middels">Middels</option>
@@ -98,11 +72,8 @@ const Forum = () => {
 					</select>
 
 					<input
-                        required
-
 						className="beskrivelse inter"
-    				name="beskrivelse"
-
+						name="beskrivelse"
 						type="text"
 						placeholder="Beskrivelse på problemet så detaljert som mulig + det du har prøvd"
 						required
