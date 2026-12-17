@@ -135,7 +135,7 @@ body {
 .forumBoks {
     background-color: #303030;
     width: 77vw;
-    height: 105vh;
+    height: 114vh;
 
     display: flex;
     flex-direction: column;
@@ -189,7 +189,7 @@ body {
 
 .fag {
     background-color: #464646;
-    width: 71.9vw;
+    width: 69.8vw;
     height: 8.5vh;
 
     border-style: none;
@@ -200,11 +200,13 @@ body {
 
     color: #FFFFFF;
     font-size: 2.5vmin;
+
+    cursor: pointer;
 }
 
 .tema {
     background-color: #464646;
-    width: 71.9vw;
+    width: 69.8vw;
     height: 8.5vh;
 
     border-style: none;
@@ -215,11 +217,13 @@ body {
 
     color: #FFFFFF;
     font-size: 2.5vmin;
+
+    cursor: pointer;
 }
 
 .hastighet {
     background-color: #464646;
-    width: 71.9vw;
+    width: 69.8vw;
     height: 8.5vh;
 
     border-style: none;
@@ -230,6 +234,8 @@ body {
 
     color: #FFFFFF;
     font-size: 2.5vmin;
+
+    cursor: pointer;
 }
 
 .beskrivelse {
@@ -252,9 +258,9 @@ body {
 }
 
 .filKnappBoks {
-    width: 77vw;
+    width: 69.8vw;
+    min-width: 69.8vw;
     height: 8.8vh;
-    /* background-color: red; */
 
     display: flex;
     flex-direction: row;
@@ -270,8 +276,8 @@ input[type="file"] {
 
 .fil {
     background-color: #464646;
-    min-width: 16vw;
-    width: 16vw;
+    min-width: 17.45vw;
+    width: 17.45vw;
     height: 8.8vh;
 
     display: flex;
@@ -286,6 +292,7 @@ input[type="file"] {
 
     color: #FFFFFF;
     font-size: 2.5vmin;
+    cursor: pointer;
 }
 
 .fil img {
