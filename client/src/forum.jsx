@@ -14,7 +14,8 @@ const Forum = () => {
 				method: "POST",
 				body: formData
 			});
-			if (!res.ok) throw new Error("feil med frontend. ");
+			if (!res.ok)
+				throw new Error("feil med frontend skjekk");
 
 			toast.success("Takk for å sende skjemaet!");
 		} catch (err) {
