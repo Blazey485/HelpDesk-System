@@ -3,6 +3,8 @@ import toast, { Toaster } from "react-hot-toast";
 import "./Tailwind.css";
 
 const AdminPanel = () => {
+	document.title = "HELPDESK ADMIN";
+
 	const [apiData, setApiData] = useState([]);
 
 	useEffect(() => {
