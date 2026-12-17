@@ -74,7 +74,7 @@ const AdminPanel = () => {
 						border: "1px solid #3f3f46"
 					}
 				}}
-			 />
+			/>
 			<h1 className="bg-orange-400">ADMIN PANEL</h1>
 
 			<div className="flex flex-wrap items-stretch gap-4">
@@ -118,7 +118,14 @@ const AdminPanel = () => {
 									</h2>
 
 									<h2 className="mt-auto bg-amber-200">
-										Bilder : {data.forum?.bilde}
+										Bilder :{" "}
+										{data.forum?.bilde?.map((file) => (
+											<img
+												key={file}
+												src={`/uploads/${file}`}
+												alt={file}
+											/>
+										))}
 									</h2>
 									<select
 										name="status"
