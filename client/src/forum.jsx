@@ -5,6 +5,37 @@ import toast, { Toaster } from "react-hot-toast";
 const Forum = () => {
 	const [filer, setFiler] = useState([]);
 
+	const oppdaterFilInput = (nyeFiler) => {
+		const dataTransfer = new DataTransfer();
+		nyeFiler.forEach((fil) => dataTransfer.items.add(fil));
+		document.getElementById("fileUpload").files = dataTransfer.files;
+	};
+
+	const fjernFil = (index) => {
+		const nyeFiler = filer.filter((_, filIndex) => filIndex !== index);
+		setFiler(nyeFiler);
+		oppdaterFilInput(nyeFiler);
+	};
+
+	const leggTilFiler = (valgteFiler) => {
+		const alleFiler = [...filer, ...Array.from(valgteFiler)];
+		const unikeFiler = alleFiler.filter((fil, index, liste) =>
+			liste.findIndex((eksisterendeFil) =>
+				eksisterendeFil.name === fil.name &&
+				eksisterendeFil.size === fil.size &&
+				eksisterendeFil.lastModified === fil.lastModified
+			) === index
+		);
+
+		if (unikeFiler.length > 5) {
+			toast.error("Du kan laste opp maks 5 bilder.");
+		}
+
+		const nyeFiler = unikeFiler.slice(0, 5);
+		setFiler(nyeFiler);
+		oppdaterFilInput(nyeFiler);
+	};
+
 	const updateStatus = async (send) => {
 		send.preventDefault();
 		const formData = new FormData(send.currentTarget);
@@ -53,13 +84,16 @@ const Forum = () => {
 						required
 					/>
 
-					<select className="fag inter" name="fag" required>
-						<option value="">Fag</option>
+					<select className="fag inter" name="fag">
+
+						<option value="fag">Fag</option>
 						<option value="esport">E-sport</option>
 					</select>
 
-					<select className="tema inter" name="tema" required>
-						<option value="">Tema</option>
+					<select className="tema inter"
+                        required
+                    >
+						<option value="tema">Tema</option>
 						<option value="PC&Maskinvare">
 							PC &amp; Maskinvare
 						</option>
@@ -83,8 +117,10 @@ const Forum = () => {
 						</option>
 					</select>
 
-					<select className="hastighet inter" name="hastighet" required>
-						<option value="">Hastighet</option>
+					<select className="hastighet inter"
+                        required
+                    >
+						<option value="Hastighet">Hastighet</option>
 						<option value="lav">Lav</option>
 						<option value="middels">Middels</option>
 						<option value="høy">Høy</option>
@@ -98,32 +134,36 @@ const Forum = () => {
 						required
 					/>
 
-					<label
-						htmlFor="fileUpload"
-						className="fil"
-					>
-						<img src={paperclip}></img>
-						<p className="inter">Last opp bilder</p>
+					<div className="filKnappBoks">
+						<label
+							htmlFor="fileUpload"
+							className="fil"
+						>
+							<img src={paperclip}></img>
+							<p className="inter">Last opp bilder</p>
+						</label>
+
+						<input
+							type="file"
+							name="bilde"
+							id="fileUpload"
+							accept="image/*" // Aksepterer alle typer bilder
+							multiple
+							onChange={(e) => leggTilFiler(e.target.files)}
+						></input>
+
 						{filer.map((fil, index) => (
-							<p
+							<button
+								type="button"
 								className="inter filNavn"
-								key={index}
+								key={`${fil.name}-${index}`}
+								onClick={() => fjernFil(index)}
+								title={`Fjern ${fil.name}`}
 							>
 								{fil.name}
-							</p>
+							</button>
 						))}
-					</label>
-
-					<input
-						type="file"
-						name="bilde"
-						id="fileUpload"
-						accept="image/*" // Aksepterer alle typer bilder
-						multiple
-						onChange={(e) =>
-							setFiler(Array.from(e.target.files))
-						}
-					></input>
+					</div>
 
 					<button
 						className="sendKnapp inter"
