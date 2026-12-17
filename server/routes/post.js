@@ -44,10 +44,12 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
 			beskrivelse
 		} = req.body;
 
-		const image = (req.files ?? [])
+		const fileNames = (req.files ?? [])
 			.filter((images) => images.size > 0)
-			.map((images) => images.originalname)
+			.map((images) => images.filename)
 			.join(", ");
+
+		const imageJSON = JSON.stringify(filenames);
 
 		//re-assigner de til backend
 		const sentBy = navn?.trim();
@@ -90,7 +92,7 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
 			topic,
 			emergency,
 			desc,
-			image ?? null
+			imageJSON ?? null
 		);
 
 		return res
