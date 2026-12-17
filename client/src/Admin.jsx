@@ -79,48 +79,55 @@ const AdminPanel = () => {
 			/>
 			<h1 className="bg-orange-400">ADMIN PANEL</h1>
 
-			<div className="flex flex-wrap items-stretch gap-4">
+			<div className="flex flex-wrap items-stretch gap-4 rounded-md m-2 border-0">
 				{apiData.map((data) => (
 					<div
 						key={data.ticketId}
-						className="w-64"
+						className="grid-cols-4 rounded-md"
 					>
 						<form
 							onSubmit={(send) =>
 								updateStatus(send, data.ticketId)
 							}
 						>
-							<section className="flex h-full flex-col bg-blue-500 font-bold text-xl">
+							<section className="flex h-full flex-col bg-blue-500 font-bold text-xl rounded-lg">
+								{""}
+
 								<div className="flex h-full flex-col gap-2 rounded border-2 p-3 w-3xs">
-									<h2 className="bg-amber-200">
-										Viktig : {data.forum?.emergency}
-									</h2>
+									{""}
 
-									<h2 className="bg-amber-200">
-										Laget : {data.created}
-									</h2>
+									<div className="TOP_SECTION">
+										<span>#{data.ticketId}</span>
+										<span>{data.forum?.emergency}</span>
+										<br />
+										<span className="">
+											Laget: {data.created}
+										</span>
+									</div>
 
-									<h2 className="bg-amber-200">
-										Fag : {data.fag}
-									</h2>
+									{""}
 
-									<h2 className="bg-amber-200">
-										Navn : {data.sentBy}
-									</h2>
+									<div className="ABOUT">
+										<span>Tema : {data.forum?.topic}</span>
+										<br />
+										<span>Fag : {data.fag}</span>
+									</div>
+									<div className="CONTACTS">
+										<span>Navn : {data.sentBy}</span>
+										<br />
+										<span>epost: {data.epost}</span>
+									</div>
 
-									<h2 className="bg-amber-200">
-										epost : {data.epost}
-									</h2>
-									<h2 className="bg-amber-200">
-										Tema : {data.forum?.topic}
-									</h2>
-									<h2 className="bg-amber-200">
-										Forklaring på problemet :{" "}
-										{data.forum?.desc}
-									</h2>
+									{""}
+									<div className="DESC">
+										<span>Forklaring på problemet</span>
+										<br />
+										<span>{data.forum?.desc}</span>
+									</div>
 
-									<h2 className="mt-auto bg-amber-200">
-										Bilder :{" "}
+									<div className="bilder">
+										<span>Bilder : </span>
+										<br />
 										{data.forum?.bilde?.map((file) => (
 											<img
 												key={file}
@@ -128,7 +135,8 @@ const AdminPanel = () => {
 												alt={file}
 											/>
 										))}
-									</h2>
+									</div>
+
 									<select
 										name="status"
 										className="bg-amber-200"
@@ -146,6 +154,7 @@ const AdminPanel = () => {
 										</option>
 										<option value="Dropped">Dropped</option>
 									</select>
+
 									<button
 										type="submit"
 										className=" bg-amber-200 text-black font-black cursor-pointer h-15"
