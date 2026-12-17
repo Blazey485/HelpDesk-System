@@ -1,3 +1,4 @@
+const { readFile } = require("node:fs");
 const { DatabaseSync } = require("node:sqlite");
 
 const db = new DatabaseSync("tickets.db");
@@ -10,10 +11,11 @@ db.exec(
    fag TEXT NOT NULL,
    sent_by TEXT NOT NULL,
    epost TEXT NOT NULL,
+   status TEXT NOT NULL,
    topic TEXT NOT NULL,
    emergency TEXT NOT NULL,
    description TEXT NOT NULL,
-   image TEXT
+   image TEXT NOT NULL
    )   
 `
 );
@@ -24,18 +26,19 @@ const { ticket } = db
 
 if (ticket === 0) {
 	const insert = db.prepare(`
-    INSERT INTO tickets (created, fag, sent_by, epost, topic, emergency, description, image)
-    VALUES (?, ?,?, ?, ?, ?, ?, ?)
+    INSERT INTO tickets (created, fag, sent_by, epost, status, topic, emergency, description, image)
+    VALUES (?, ?,?, ?, ?, ?,?, ?, ?)
   `);
 	insert.run(
 		"9:20",
 		"Esport",
 		"Blazey",
 		"blazey@example.com",
+		"Ikke Åpnet",
 		"Skjerm",
 		"medium",
 		"GREIA IKKE FUNKA KA BOOM",
-		"img.png"
+		"imagelmk"
 	);
 }
 
