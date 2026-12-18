@@ -14,7 +14,8 @@ const Forum = () => {
 				method: "POST",
 				body: formData
 			});
-			if (!res.ok) throw new Error("feil med frontend. ");
+			if (!res.ok)
+				throw new Error("feil med frontend skjekk");
 
 			toast.success("Takk for å sende skjemaet!");
 		} catch (err) {
@@ -53,12 +54,20 @@ const Forum = () => {
 						required
 					/>
 
-					<select className="fag inter" name="fag" required>
+					<select
+						className="fag inter"
+						name="fag"
+						required
+					>
 						<option value="">Fag</option>
 						<option value="esport">E-sport</option>
 					</select>
 
-					<select className="tema inter" name="tema" required>
+					<select
+						className="tema inter"
+						name="tema"
+						required
+					>
 						<option value="">Tema</option>
 						<option value="PC&Maskinvare">
 							PC &amp; Maskinvare
@@ -83,7 +92,11 @@ const Forum = () => {
 						</option>
 					</select>
 
-					<select className="hastighet inter" name="hastighet" required>
+					<select
+						className="hastighet inter"
+						name="hastighet"
+						required
+					>
 						<option value="">Hastighet</option>
 						<option value="lav">Lav</option>
 						<option value="middels">Middels</option>
@@ -95,7 +108,6 @@ const Forum = () => {
 						name="beskrivelse"
 						type="text"
 						placeholder="Beskrivelse på problemet så detaljert som mulig + det du har prøvd"
-						required
 					/>
 
 					<label

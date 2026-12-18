@@ -44,10 +44,12 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
 			beskrivelse
 		} = req.body;
 
-		const image = (req.files ?? [])
+		const fileNames = (req.files ?? [])
 			.filter((images) => images.size > 0)
-			.map((images) => images.originalname)
+			.map((images) => images.filename)
 			.join(", ");
+
+		const imageJSON = JSON.stringify(fileNames);
 
 		//re-assigner de til backend
 		const sentBy = navn?.trim();
@@ -55,7 +57,7 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
 		const emergency = hastighet;
 		const desc = beskrivelse?.trim();
 		const created = new Date().toLocaleString("en-GB", {
-			timeZone: "Europe/Helsinki",
+			timeZone: "Europe/Oslo",
 			day: "2-digit",
 			month: "2-digit",
 			year: "2-digit",
@@ -90,7 +92,7 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
 			topic,
 			emergency,
 			desc,
-			image ?? null
+			imageJSON ?? null
 		);
 
 		return res

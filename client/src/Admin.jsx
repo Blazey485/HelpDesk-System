@@ -3,6 +3,8 @@ import toast, { Toaster } from "react-hot-toast";
 import "./Tailwind.css";
 
 const AdminPanel = () => {
+	document.title = "HELPDESK ADMIN";
+
 	const [apiData, setApiData] = useState([]);
 
 	useEffect(() => {
@@ -65,75 +67,106 @@ const AdminPanel = () => {
 	};
 	return (
 		<div className="bg-black">
-			<Toaster position="bottom-center" />
+			<Toaster
+				position="bottom-center"
+				toastOptions={{
+					style: {
+						background: "#27272a",
+						color: "#f4f4f5",
+						border: "1px solid #3f3f46"
+					}
+				}}
+			/>
 			<h1 className="bg-orange-400">ADMIN PANEL</h1>
 
-			<div className="flex flex-wrap items-stretch gap-4">
+			<div className="flex flex-wrap items-stretch gap-4 rounded-md m-2 border-0">
 				{apiData.map((data) => (
 					<div
 						key={data.ticketId}
-						className="w-64"
+						className="grid-cols-4 rounded-md"
 					>
 						<form
 							onSubmit={(send) =>
 								updateStatus(send, data.ticketId)
 							}
 						>
-							<section className="flex h-full flex-col bg-blue-500 font-bold text-xl">
+							<section className="flex h-full flex-col bg-blue-500 font-bold text-xl rounded-lg">
+								{""}
+
 								<div className="flex h-full flex-col gap-2 rounded border-2 p-3 w-3xs">
-									<h2 className="bg-amber-200">
-										Viktig : {data.forum?.emergency}
-									</h2>
+									{""}
 
-									<h2 className="bg-amber-200">
-										Laget : {data.created}
-									</h2>
+									<div className="TOP_SECTION">
+										<span>#{data.ticketId}</span>
+										<span>{data.forum?.emergency}</span>
+										<br />
+										<span className="">
+											Laget: {data.created}
+										</span>
+									</div>
 
-									<h2 className="bg-amber-200">
-										Fag : {data.fag}
-									</h2>
+									{""}
 
-									<h2 className="bg-amber-200">
-										Navn : {data.sentBy}
-									</h2>
+									<div className="ABOUT">
+										<span>Tema : {data.forum?.topic}</span>
+										<br />
+										<span>Fag : {data.fag}</span>
+									</div>
+									<div className="CONTACTS">
+										<span>Navn : {data.sentBy}</span>
+										<br />
+										<span>epost: {data.epost}</span>
+									</div>
 
-									<h2 className="bg-amber-200">
-										epost : {data.epost}
-									</h2>
-									<h2 className="bg-amber-200">
-										Tema : {data.forum?.topic}
-									</h2>
-									<h2 className="bg-amber-200">
-										Forklaring på problemet :{" "}
-										{data.forum?.desc}
-									</h2>
+									{""}
+									<div className="DESC">
+										<span>Forklaring på problemet</span>
+										<br />
+										<span>{data.forum?.desc}</span>
+									</div>
 
-									<h2 className="mt-auto bg-amber-200">
-										Bilder : {data.forum?.bilde}
-									</h2>
-									<select
-										name="status"
-										className="bg-amber-200"
-										defaultValue={data.statusInfo}
-									>
-										<option value="Ikke Åpnet">
-											Ikke Åpent
-										</option>
-										<option value="Opened">Opened</option>
-										<option value="Working On">
-											Working On
-										</option>
-										<option value="Finished">
-											Finished
-										</option>
-										<option value="Dropped">Dropped</option>
-									</select>
-									<button
-										type="submit"
-										className=" bg-amber-200 text-black font-black cursor-pointer h-15"
-									>
-										Send Inn
-									</button>
+									<div className="bilder">
+										<span>Bilder : </span>
+										<br />
+										{data.forum?.bilde?.map((file) => (
+											<img
+												key={file}
+												src={`/uploads/${file}`}
+												alt={file}
+											/>
+										))}
+									</div>
+
+									<div className="statusbar">
+										<span>Status: </span>
+										<br />
+										<select
+											name="status"
+											className="bg-amber-200"
+											defaultValue={data.statusInfo}
+										>
+											<option value="Ikke Åpnet">
+												Ikke Åpent
+											</option>
+											<option value="Opened">Opened</option>
+											<option value="Working On">
+												Working On
+											</option>
+											<option value="Finished">
+												Finished
+											</option>
+											<option value="Dropped">
+												Dropped
+											</option>
+										</select>
+
+										<button
+											type="submit"
+											className=" bg-amber-200 text-black font-black cursor-pointer h-15"
+										>
+											Send Inn
+										</button>
+									</div>
 								</div>
 							</section>
 						</form>

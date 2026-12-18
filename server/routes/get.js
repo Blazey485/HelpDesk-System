@@ -3,6 +3,22 @@ const db = require("../database");
 
 const router = express.Router();
 
+function parseIMG(raw) {
+	if (!raw) return [];
+	if (Array.isArray(raw)) return raw;
+	try {
+		const parsed = JSON.parse(raw);
+		return Array.isArray(parsed)
+			? parsed
+			: [String(parsed)];
+	} catch {
+		return String(raw)
+			.split(",")
+			.map((images) => images.trim())
+			.filter(Boolean);
+	}
+}
+
 router.get("/", (req, res) => {
 	try {
 		const rows = db.prepare("SELECT * FROM tickets").all();
@@ -19,7 +35,7 @@ router.get("/", (req, res) => {
 				topic: data.topic,
 				emergency: data.emergency,
 				desc: data.description,
-				bilde: data.image
+				bilde: parseIMG(data.image)
 			}
 		}));
 
@@ -54,7 +70,7 @@ router.get("/:id", (req, res) => {
 				topic: idPage.topic,
 				emergency: idPage.emergency,
 				desc: idPage.description,
-				bilde: [idPage.image]
+				bilde: parseIMG(idPage.image)
 			}
 		};
 
