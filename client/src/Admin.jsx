@@ -137,30 +137,36 @@ const AdminPanel = () => {
 										))}
 									</div>
 
-									<select
-										name="status"
-										className="bg-amber-200"
-										defaultValue={data.statusInfo}
-									>
-										<option value="Ikke Åpnet">
-											Ikke Åpent
-										</option>
-										<option value="Opened">Opened</option>
-										<option value="Working On">
-											Working On
-										</option>
-										<option value="Finished">
-											Finished
-										</option>
-										<option value="Dropped">Dropped</option>
-									</select>
+									<div className="statusbar">
+										<span>Status: </span>
+										<br />
+										<select
+											name="status"
+											className="bg-amber-200"
+											defaultValue={data.statusInfo}
+										>
+											<option value="Ikke Åpnet">
+												Ikke Åpent
+											</option>
+											<option value="Opened">Opened</option>
+											<option value="Working On">
+												Working On
+											</option>
+											<option value="Finished">
+												Finished
+											</option>
+											<option value="Dropped">
+												Dropped
+											</option>
+										</select>
 
-									<button
-										type="submit"
-										className=" bg-amber-200 text-black font-black cursor-pointer h-15"
-									>
-										Send Inn
-									</button>
+										<button
+											type="submit"
+											className=" bg-amber-200 text-black font-black cursor-pointer h-15"
+										>
+											Send Inn
+										</button>
+									</div>
 								</div>
 							</section>
 						</form>
