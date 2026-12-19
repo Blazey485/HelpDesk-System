@@ -81,13 +81,14 @@ const AdminPanel = () => {
 				ADMIN PANEL
 			</h1>
 
-			<div className="flex flex-wrap items-stretch gap-4 rounded-xl m-2 border-0">
+			<div className="mx-auto my-2 grid w-full max-w-7xl grid-cols-1 gap-4 px-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 justify-items-center rounded-xl">
 				{apiData.map((data) => (
 					<div
 						key={data.ticketId}
-						className="grid-cols-4 rounded-xl"
+						className="h-full w-full rounded-xl"
 					>
 						<form
+							className="h-full"
 							onSubmit={(send) =>
 								updateStatus(send, data.ticketId)
 							}
@@ -95,13 +96,15 @@ const AdminPanel = () => {
 							<section className="flex h-full flex-col bg-blue-500 font-sans text-sm sm:text-base font-medium leading-relaxed rounded-xl">
 								{""}
 
-								<div className="flex h-full flex-col gap-2 rounded-xl border-2 p-3 w-3xs">
+								<div className="flex h-full flex-col gap-2 rounded-xl border-2 p-3 w-full max-w-sm">
 									{""}
 
 									<div className="TOP_SECTION rounded-lg text-base sm:text-lg">
 										<div className="flex items-center justify-between rounded-lg bg-gray-800 text-white">
-											<span className="pl-1">#{data.ticketId}</span>
-											<span className="p-1 bg-black rounded-md">
+											<span className="pl-1">
+												#{data.ticketId}
+											</span>
+											<span className="p-1 bg-black rounded-md inline-flex h6 w-30 items-center justify-center text-lg font-bold ">
 												{data.forum?.emergency}
 											</span>
 										</div>
@@ -142,7 +145,7 @@ const AdminPanel = () => {
 										))}
 									</div>
 
-									<div className="statusbar rounded-lg text-sm sm:text-base ">
+									<div className="statusbar rounded-lg text-sm sm:text-base mt-auto ">
 										<span>Status: </span>
 										<br />
 										<div className="flex items-stretch gap-2 h-12 rounded-lg text-white ">

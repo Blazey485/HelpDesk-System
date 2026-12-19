@@ -104,6 +104,7 @@ const Forum = () => {
 					</select>
 
 					<textarea
+						required
 						className="beskrivelse inter"
 						name="beskrivelse"
 						type="text"
