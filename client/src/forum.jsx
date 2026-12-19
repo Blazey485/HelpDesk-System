@@ -103,11 +103,15 @@ const Forum = () => {
 						<option value="høy">Høy</option>
 					</select>
 
-					<input
+					<textarea
 						className="beskrivelse inter"
 						name="beskrivelse"
 						type="text"
 						placeholder="Beskrivelse på problemet så detaljert som mulig + det du har prøvd"
+						onInput={(scale) => {
+							((scale.currentTarget.style.height = "auto"),
+								(scale.currentTarget.style.height = `${scale.currentTarget.scrollHeight}px`));
+						}}
 					/>
 
 					<label
