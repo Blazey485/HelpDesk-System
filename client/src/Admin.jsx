@@ -2,6 +2,18 @@ import { useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import "./Tailwind.css";
 
+const STATUS_BG = {
+	"Ikke Åpnet":
+		"bg-slate-950/70 text-slate-300 border-slate-700",
+	Opened: "bg-violet-800 text-white border-violet-400/40",
+	"Working On":
+		"bg-amber-600 text-zinc-950 border-amber-700/40",
+	Finished:
+		"bg-emerald-800 text-white border-emerald-400/40",
+
+	Dropped: "bg-red-950 text-red-100 border-red-600/50"
+};
+
 const AdminPanel = () => {
 	document.title = "HELPDESK ADMIN";
 
@@ -9,7 +21,7 @@ const AdminPanel = () => {
 
 	useEffect(() => {
 		fetchAPI();
-		const id = setInterval(fetchAPI, 5000);
+		const id = setInterval(fetchAPI, 10000);
 		return () => clearInterval(id);
 	}, []);
 
@@ -104,7 +116,7 @@ const AdminPanel = () => {
 											<span className="pl-1">
 												#{data.ticketId}
 											</span>
-											<span className="p-1 bg-black rounded-md inline-flex h6 w-30 items-center justify-center text-lg font-bold ">
+											<span className="p-1 bg-black rounded-md inline-flex h-7 w-30 items-center justify-center text-lg font-bold ">
 												{data.forum?.emergency}
 											</span>
 										</div>
@@ -151,7 +163,7 @@ const AdminPanel = () => {
 										<div className="flex items-stretch gap-2 h-12 rounded-lg text-white ">
 											<select
 												name="status"
-												className="bg-gray-900 flex-7 min-w-0 rounded-md pl-1"
+												className={`${STATUS_BG[data.statusInfo] ?? STATUS_BG["Ikke Åpnet"]} flex-7 min-w-0 rounded-md pl-1`}
 												defaultValue={data.statusInfo}
 											>
 												<option value="Ikke Åpnet">
