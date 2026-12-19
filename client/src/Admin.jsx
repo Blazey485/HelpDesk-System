@@ -139,69 +139,72 @@ const AdminPanel = () => {
 									</div>
 
 									{""}
+									<div>
+										<div className="ABOUT rounded-lg text-sm sm:text-base">
+											<span>
+												Tema : {data.forum?.topic}
+											</span>
+											<br />
+											<span>Fag : {data.fag}</span>
+										</div>
+										<div className="CONTACTS rounded-lg text-xs sm:text-sm">
+											<span>Navn : {data.sentBy}</span>
+											<br />
+											<span>epost: {data.epost}</span>
+										</div>
 
-									<div className="ABOUT rounded-lg text-sm sm:text-base">
-										<span>Tema : {data.forum?.topic}</span>
-										<br />
-										<span>Fag : {data.fag}</span>
-									</div>
-									<div className="CONTACTS rounded-lg text-xs sm:text-sm">
-										<span>Navn : {data.sentBy}</span>
-										<br />
-										<span>epost: {data.epost}</span>
-									</div>
+										{""}
+										<div className="DESC rounded-lg text-sm sm:text-base">
+											<span>Forklaring på problemet</span>
+											<br />
+											<span>{data.forum?.desc}</span>
+										</div>
 
-									{""}
-									<div className="DESC rounded-lg text-sm sm:text-base">
-										<span>Forklaring på problemet</span>
-										<br />
-										<span>{data.forum?.desc}</span>
-									</div>
+										<div className="bilder rounded-lg text-xs sm:text-sm">
+											<span>Bilder : </span>
+											<br />
+											{data.forum?.bilde?.map((file) => (
+												<img
+													key={file}
+													src={`/uploads/${file}`}
+													alt={file}
+												/>
+											))}
+										</div>
 
-									<div className="bilder rounded-lg text-xs sm:text-sm">
-										<span>Bilder : </span>
-										<br />
-										{data.forum?.bilde?.map((file) => (
-											<img
-												key={file}
-												src={`/uploads/${file}`}
-												alt={file}
-											/>
-										))}
-									</div>
+										<div className="statusbar rounded-lg text-sm sm:text-base mt-auto ">
+											<span>Status: </span>
+											<br />
+											<div className="flex items-stretch gap-2 h-12 rounded-lg text-white ">
+												<select
+													name="status"
+													className={`${STATUS_BG[data.statusInfo] ?? STATUS_BG["Ikke Åpnet"]} flex-7 min-w-0 rounded-md pl-1`}
+													defaultValue={data.statusInfo}
+												>
+													<option value="Ikke Åpnet">
+														Ikke Åpent
+													</option>
+													<option value="Opened">
+														Opened
+													</option>
+													<option value="Working On">
+														Working On
+													</option>
+													<option value="Finished">
+														Finished
+													</option>
+													<option value="Dropped">
+														Dropped
+													</option>
+												</select>
 
-									<div className="statusbar rounded-lg text-sm sm:text-base mt-auto ">
-										<span>Status: </span>
-										<br />
-										<div className="flex items-stretch gap-2 h-12 rounded-lg text-white ">
-											<select
-												name="status"
-												className={`${STATUS_BG[data.statusInfo] ?? STATUS_BG["Ikke Åpnet"]} flex-7 min-w-0 rounded-md pl-1`}
-												defaultValue={data.statusInfo}
-											>
-												<option value="Ikke Åpnet">
-													Ikke Åpent
-												</option>
-												<option value="Opened">
-													Opened
-												</option>
-												<option value="Working On">
-													Working On
-												</option>
-												<option value="Finished">
-													Finished
-												</option>
-												<option value="Dropped">
-													Dropped
-												</option>
-											</select>
-
-											<button
-												type="submit"
-												className=" bg-amber-200 text-black font-black cursor-pointer flex-4 min-w-0 h-12 rounded-md whitespace-nowrap "
-											>
-												Send Inn
-											</button>
+												<button
+													type="submit"
+													className=" bg-amber-200 text-black font-black cursor-pointer flex-4 min-w-0 h-12 rounded-md whitespace-nowrap "
+												>
+													Send Inn
+												</button>
+											</div>
 										</div>
 									</div>
 								</div>
