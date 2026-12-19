@@ -13,6 +13,12 @@ const STATUS_BG = {
 
 	Dropped: "bg-red-950 text-red-100 border-red-600/50"
 };
+const EMERGENCY_BG = {
+	høy: "bg-red-600 text-white border border-red-300/60 ring-1 ring-red-500/50",
+	middels:
+		"bg-orange-500 text-zinc-950 border border-orange-200/60",
+	lav: "bg-sky-900/90 text-sky-100 border border-sky-500/40"
+};
 
 const AdminPanel = () => {
 	document.title = "HELPDESK ADMIN";
@@ -91,6 +97,11 @@ const AdminPanel = () => {
 			/>
 			<h1 className="bg-orange-400 text-xl sm:text-2xl md:text-3xl font-bold">
 				ADMIN PANEL
+				<p>
+					{" "}
+					Husk å klikke send inn ellers så blir det ikke
+					registered
+				</p>
 			</h1>
 
 			<div className="mx-auto my-2 grid w-full max-w-7xl grid-cols-1 gap-4 px-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 justify-items-center rounded-xl">
@@ -105,7 +116,7 @@ const AdminPanel = () => {
 								updateStatus(send, data.ticketId)
 							}
 						>
-							<section className="flex h-full flex-col bg-blue-500 font-sans text-sm sm:text-base font-medium leading-relaxed rounded-xl">
+							<section className="flex h-full flex-col bg-zinc-900 text-white font-sans text-sm sm:text-base font-medium leading-relaxed rounded-xl">
 								{""}
 
 								<div className="flex h-full flex-col gap-2 rounded-xl border-2 p-3 w-full max-w-sm">
@@ -116,7 +127,9 @@ const AdminPanel = () => {
 											<span className="pl-1">
 												#{data.ticketId}
 											</span>
-											<span className="p-1 bg-black rounded-md inline-flex h-7 w-30 items-center justify-center text-lg font-bold ">
+											<span
+												className={`${EMERGENCY_BG[data.forum?.emergency] ?? EMERGENCY_BG["lav"]} p-1 rounded-md inline-flex h-7 w-30 items-center justify-center text-lg font-bold `}
+											>
 												{data.forum?.emergency}
 											</span>
 										</div>
