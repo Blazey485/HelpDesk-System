@@ -66,7 +66,7 @@ const AdminPanel = () => {
 		}
 	};
 	return (
-		<div className="bg-black">
+		<div className="rounded-xl bg-black">
 			<Toaster
 				position="bottom-center"
 				toastOptions={{
@@ -77,55 +77,60 @@ const AdminPanel = () => {
 					}
 				}}
 			/>
-			<h1 className="bg-orange-400">ADMIN PANEL</h1>
+			<h1 className="bg-orange-400 text-xl sm:text-2xl md:text-3xl font-bold">
+				ADMIN PANEL
+			</h1>
 
-			<div className="flex flex-wrap items-stretch gap-4 rounded-md m-2 border-0">
+			<div className="flex flex-wrap items-stretch gap-4 rounded-xl m-2 border-0">
 				{apiData.map((data) => (
 					<div
 						key={data.ticketId}
-						className="grid-cols-4 rounded-md"
+						className="grid-cols-4 rounded-xl"
 					>
 						<form
 							onSubmit={(send) =>
 								updateStatus(send, data.ticketId)
 							}
 						>
-							<section className="flex h-full flex-col bg-blue-500 font-bold text-xl rounded-lg">
+							<section className="flex h-full flex-col bg-blue-500 font-sans text-sm sm:text-base font-medium leading-relaxed rounded-xl">
 								{""}
 
-								<div className="flex h-full flex-col gap-2 rounded border-2 p-3 w-3xs">
+								<div className="flex h-full flex-col gap-2 rounded-xl border-2 p-3 w-3xs">
 									{""}
 
-									<div className="TOP_SECTION">
-										<span>#{data.ticketId}</span>
-										<span>{data.forum?.emergency}</span>
-										<br />
-										<span className="">
+									<div className="TOP_SECTION rounded-lg text-base sm:text-lg">
+										<div className="flex items-center justify-between rounded-lg bg-gray-800 text-white">
+											<span className="pl-1">#{data.ticketId}</span>
+											<span className="p-1 bg-black rounded-md">
+												{data.forum?.emergency}
+											</span>
+										</div>
+										<span className="block mt-1 text-xs leading-tight">
 											Laget: {data.created}
 										</span>
 									</div>
 
 									{""}
 
-									<div className="ABOUT">
+									<div className="ABOUT rounded-lg text-sm sm:text-base">
 										<span>Tema : {data.forum?.topic}</span>
 										<br />
 										<span>Fag : {data.fag}</span>
 									</div>
-									<div className="CONTACTS">
+									<div className="CONTACTS rounded-lg text-xs sm:text-sm">
 										<span>Navn : {data.sentBy}</span>
 										<br />
 										<span>epost: {data.epost}</span>
 									</div>
 
 									{""}
-									<div className="DESC">
+									<div className="DESC rounded-lg text-sm sm:text-base">
 										<span>Forklaring på problemet</span>
 										<br />
 										<span>{data.forum?.desc}</span>
 									</div>
 
-									<div className="bilder">
+									<div className="bilder rounded-lg text-xs sm:text-sm">
 										<span>Bilder : </span>
 										<br />
 										{data.forum?.bilde?.map((file) => (
@@ -137,35 +142,39 @@ const AdminPanel = () => {
 										))}
 									</div>
 
-									<div className="statusbar">
+									<div className="statusbar rounded-lg text-sm sm:text-base ">
 										<span>Status: </span>
 										<br />
-										<select
-											name="status"
-											className="bg-amber-200"
-											defaultValue={data.statusInfo}
-										>
-											<option value="Ikke Åpnet">
-												Ikke Åpent
-											</option>
-											<option value="Opened">Opened</option>
-											<option value="Working On">
-												Working On
-											</option>
-											<option value="Finished">
-												Finished
-											</option>
-											<option value="Dropped">
-												Dropped
-											</option>
-										</select>
+										<div className="flex items-stretch gap-2 h-12 rounded-lg text-white ">
+											<select
+												name="status"
+												className="bg-gray-900 flex-7 min-w-0 rounded-md pl-1"
+												defaultValue={data.statusInfo}
+											>
+												<option value="Ikke Åpnet">
+													Ikke Åpent
+												</option>
+												<option value="Opened">
+													Opened
+												</option>
+												<option value="Working On">
+													Working On
+												</option>
+												<option value="Finished">
+													Finished
+												</option>
+												<option value="Dropped">
+													Dropped
+												</option>
+											</select>
 
-										<button
-											type="submit"
-											className=" bg-amber-200 text-black font-black cursor-pointer h-15"
-										>
-											Send Inn
-										</button>
+											<button
+												type="submit"
+												className=" bg-amber-200 text-black font-black cursor-pointer flex-4 min-w-0 h-12 rounded-md whitespace-nowrap "
+											>
+												Send Inn
+											</button>
+										</div>
 									</div>
 								</div>
 							</section>
