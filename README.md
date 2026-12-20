@@ -74,6 +74,18 @@ You need **two terminal windows** running at the same time:
    - `hello_world` ❌
 2. **Pull requests:** Write a clear, detailed summary of what changed. If you get stuck describing it, catch me at school and walk me through it ✌️
 
+### Before pushing to branch
+
+- `npm install` in the repo root
+- Commit the setup files first (config, hook, workflow)
+- Teammates merge/push their open work before the big format commit
+- `npm run format` <- before `git add`
+- `git add .`
+- `git commit -m "message"`
+- `npm run format:check` passes with no complaints
+- Make a messy edit, press Ctrl+S, run `git diff`: only the messy edit shows up
+- `git push` to your branch
+
 ## Troubleshooting
 
 - **Wrong Node version:** Check `node -v` and upgrade to **22.5+** if needed.

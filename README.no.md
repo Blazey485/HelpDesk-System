@@ -76,6 +76,18 @@ Du må ha **to terminalvinduer** åpne samtidig:
    - `hello_world` ❌
 2. **Pull requests:** Skriv en tydelig forklaring på hva du har endret. Hvis det er vanskelig å skrive, bare finn meg på skolen så tar vi det der ✌️
 
+### Før du pusher til branch
+
+- `npm install` i root-mappa til repoet
+- Commit oppsettfilene først (config, hook, workflow)
+- Lagkamerater merger/pusher det de jobber med før den store format-commiten
+- `npm run format` <- før `git add`
+- `git add .`
+- `git commit -m "melding"`
+- `npm run format:check` går gjennom uten feil
+- Gjør en rotete endring, trykk Ctrl+S, kjør `git diff`: bare den rotete endringen vises
+- `git push` til branchen din
+
 ## Feilsøking
 
 - **Feil Node-versjon:** Sjekk `node -v` og oppdater til **22.5+** hvis du trenger det.
