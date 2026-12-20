@@ -104,6 +104,14 @@ const AdminPanel = () => {
 				</p>
 			</h1>
 
+			<div className="text-white flex gap-2.5">
+				<span>Total biletter</span>
+				<span>ikke åpnet</span>
+				<span>underarbeid</span>
+				<span>ferdig</span>
+				<span>droppet</span>
+			</div>
+
 			<div className="mx-auto my-2 grid w-full max-w-7xl grid-cols-1 gap-4 px-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 justify-items-center rounded-xl">
 				{apiData.map((data) => (
 					<div
@@ -139,7 +147,7 @@ const AdminPanel = () => {
 									</div>
 
 									{""}
-									<div>
+									<div className="bg-slate-900/50 border-2 border-white/10 p-3 rounded-xl shadow-lg">
 										<div className="ABOUT rounded-lg text-sm sm:text-base">
 											<span>
 												Tema : {data.forum?.topic}
@@ -160,16 +168,21 @@ const AdminPanel = () => {
 											<span>{data.forum?.desc}</span>
 										</div>
 
-										<div className="bilder rounded-lg text-xs sm:text-sm">
-											<span>Bilder : </span>
-											<br />
-											{data.forum?.bilde?.map((file) => (
-												<img
-													key={file}
-													src={`/uploads/${file}`}
-													alt={file}
-												/>
-											))}
+										<div className="bilder rounded-lg text-xs sm:text-sm ">
+											<span className="shrink-0">
+												Bilder :{" "}
+											</span>
+
+											<div className="w-full min-w-0 bg-yellow-950 h-auto flex flex-wrap gap-2 p-2 rounded items-center">
+												{data.forum?.bilde?.map((file) => (
+													<img
+														key={file}
+														src={`/uploads/${file}`}
+														alt={file}
+														className="w-12 h-12 rounded-xl shrink-0 object-cover"
+													/>
+												))}
+											</div>
 										</div>
 
 										<div className="statusbar rounded-lg text-sm sm:text-base mt-auto ">
