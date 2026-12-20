@@ -35,5 +35,3 @@ Backend: express js
 # Plan
 
     Install VM in the server and set it up for the Node.js and git
-
-    

@@ -1,365 +1,360 @@
 body {
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
 
-    background-color: #000000;
+  background-color: #000000;
 }
 
-
 .inter {
-    font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 600;
-    font-style: normal;
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
 }
 
 .tittel {
-    width: 100vw;
-    height: 29vh;
+  width: 100vw;
+  height: 29vh;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    font-size: 12vmin;
-    color: #FFFFFF;
+  font-size: 12vmin;
+  color: #ffffff;
 }
 
 .logIn {
-    width: 85vw;
-    height: 49vh;
-    margin-left: 15vw;
-    margin-bottom: 15vh;
+  width: 85vw;
+  height: 49vh;
+  margin-left: 15vw;
+  margin-bottom: 15vh;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 .brukerBoks {
-    background-color: #FFFFFF;
-    width: 68vw;
-    height: 8vh;
+  background-color: #ffffff;
+  width: 68vw;
+  height: 8vh;
 
-    border-style: solid;
-    border-width: 0.5vmin;
-    border-radius: 1.2vmin;
-    border-color: #BEB4A8;
-    padding-left: 2vw;
-    margin-bottom: 2.5vw;
+  border-style: solid;
+  border-width: 0.5vmin;
+  border-radius: 1.2vmin;
+  border-color: #beb4a8;
+  padding-left: 2vw;
+  margin-bottom: 2.5vw;
 
-    color: #A5978B;
-    font-size: 2.5vmin;
+  color: #a5978b;
+  font-size: 2.5vmin;
 }
 
 .brukerBoks::placeholder {
-    color: #A5978B;
-    font-size: 2.5vmin;
+  color: #a5978b;
+  font-size: 2.5vmin;
 }
 
 .passordBoks {
-    background-color: #FFFFFF;
-    width: 68vw;
-    height: 8vh;
+  background-color: #ffffff;
+  width: 68vw;
+  height: 8vh;
 
-    border-style: solid;
-    border-width: 0.5vmin;
-    border-radius: 1.2vmin;
-    border-color: #BEB4A8;
-    padding-left: 2vw;
-    margin-bottom: 2vw;
+  border-style: solid;
+  border-width: 0.5vmin;
+  border-radius: 1.2vmin;
+  border-color: #beb4a8;
+  padding-left: 2vw;
+  margin-bottom: 2vw;
 
-    color: #A5978B;
-    font-size: 2.5vmin;
+  color: #a5978b;
+  font-size: 2.5vmin;
 }
 
 .passordBoks::placeholder {
-    color: #A5978B;
-    font-size: 2.5vmin;
+  color: #a5978b;
+  font-size: 2.5vmin;
 }
 
 .loggInnKnapp {
-    background-color: #EDEDE9;
-    width: 11vw;
-    height: 7vh;
+  background-color: #edede9;
+  width: 11vw;
+  height: 7vh;
 
-    border-style: solid;
-    border-width: 0.5vmin;
-    border-radius: 1.2vmin;
-    border-color: #BEB4A8;
+  border-style: solid;
+  border-width: 0.5vmin;
+  border-radius: 1.2vmin;
+  border-color: #beb4a8;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    color: #5C4742;
-    font-size: 2.5vmin;
+  color: #5c4742;
+  font-size: 2.5vmin;
 
-    cursor: pointer;
+  cursor: pointer;
 
-    transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .loggInnKnapp:active {
-    background-color: #D7D1CA;
+  background-color: #d7d1ca;
 }
 
 .bunn {
-    background-color: #FFFFFF;
-    width: 100vw;
-    height: 7vh;
+  background-color: #ffffff;
+  width: 100vw;
+  height: 7vh;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    font-size: 2.4vmin;
-    color: #000000;
+  font-size: 2.4vmin;
+  color: #000000;
 }
-
-
 
 /* FORUM */
 
 .forumSection {
-    /* background-color: red; */
-    width: 100vw;
-    height: 120vh;
+  /* background-color: red; */
+  width: 100vw;
+  height: 120vh;
 
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 .forumBoks {
-    background-color: #303030;
-    width: 77vw;
-    height: 113vh;
+  background-color: #303030;
+  width: 77vw;
+  height: 113vh;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
 
-    border-style: solid;
-    border-radius: 5vmin;
+  border-style: solid;
+  border-radius: 5vmin;
 
-    padding-top: 7vh;
-    padding-left: 4vw;
+  padding-top: 7vh;
+  padding-left: 4vw;
 }
 
 .navnBoks {
-    background-color: #464646;
-    width: 69.8vw;
-    height: 8vh;
+  background-color: #464646;
+  width: 69.8vw;
+  height: 8vh;
 
-    border-style: none;
-    border-radius: 1.6vmin;
-    padding-left: 2vw;
-    margin-bottom: 2vw;
+  border-style: none;
+  border-radius: 1.6vmin;
+  padding-left: 2vw;
+  margin-bottom: 2vw;
 
-    color: #FFFFFF;
-    font-size: 2.5vmin;
+  color: #ffffff;
+  font-size: 2.5vmin;
 }
 
 .navnBoks::placeholder {
-    color: #FFFFFF;
-    font-size: 2.8vmin;
+  color: #ffffff;
+  font-size: 2.8vmin;
 }
 
 .epostBoks {
-    background-color: #464646;
-    width: 69.8vw;
-    height: 8vh;
+  background-color: #464646;
+  width: 69.8vw;
+  height: 8vh;
 
-    border-style: none;
-    border-radius: 1.6vmin;
-    padding-left: 2vw;
-    margin-bottom: 2vw;
+  border-style: none;
+  border-radius: 1.6vmin;
+  padding-left: 2vw;
+  margin-bottom: 2vw;
 
-    color: #FFFFFF;
-    font-size: 2.5vmin;
+  color: #ffffff;
+  font-size: 2.5vmin;
 }
 
 .epostBoks::placeholder {
-    color: #FFFFFF;
-    font-size: 2.8vmin;
+  color: #ffffff;
+  font-size: 2.8vmin;
 }
 
 .fag {
-    background-color: #464646;
-    width: 69.8vw;
-    height: 8.5vh;
+  background-color: #464646;
+  width: 69.8vw;
+  height: 8.5vh;
 
-    border-style: none;
-    border-radius: 1.6vmin;
+  border-style: none;
+  border-radius: 1.6vmin;
 
-    padding-left: 2vw;
-    margin-bottom: 2vw;
+  padding-left: 2vw;
+  margin-bottom: 2vw;
 
-    color: #FFFFFF;
-    font-size: 2.5vmin;
+  color: #ffffff;
+  font-size: 2.5vmin;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .tema {
-    background-color: #464646;
-    width: 69.8vw;
-    height: 8.5vh;
+  background-color: #464646;
+  width: 69.8vw;
+  height: 8.5vh;
 
-    border-style: none;
-    border-radius: 1.6vmin;
+  border-style: none;
+  border-radius: 1.6vmin;
 
-    padding-left: 2vw;
-    margin-bottom: 2vw;
+  padding-left: 2vw;
+  margin-bottom: 2vw;
 
-    color: #FFFFFF;
-    font-size: 2.5vmin;
+  color: #ffffff;
+  font-size: 2.5vmin;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .hastighet {
-    background-color: #464646;
-    width: 69.8vw;
-    height: 8.5vh;
+  background-color: #464646;
+  width: 69.8vw;
+  height: 8.5vh;
 
-    border-style: none;
-    border-radius: 1.6vmin;
+  border-style: none;
+  border-radius: 1.6vmin;
 
-    padding-left: 2vw;
-    margin-bottom: 2vw;
+  padding-left: 2vw;
+  margin-bottom: 2vw;
 
-    color: #FFFFFF;
-    font-size: 2.5vmin;
+  color: #ffffff;
+  font-size: 2.5vmin;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .beskrivelse {
-    background-color: #464646;
-    width: 69.8vw;
-    min-height: 16vh;
-    max-height: 45vh;
+  background-color: #464646;
+  width: 69.8vw;
+  min-height: 16vh;
+  max-height: 45vh;
 
-    border-style: none;
-    border-radius: 1.6vmin;
+  border-style: none;
+  border-radius: 1.6vmin;
 
-    padding: 1.5vh 2vw;
-    margin-bottom: 2vw;
+  padding: 1.5vh 2vw;
+  margin-bottom: 2vw;
 
-    color: #FFFFFF;
-    font-family: "Inter", sans-serif;
-    font-size: 2.5vmin;
-    line-height: 1.4;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 2.5vmin;
+  line-height: 1.4;
 
-    display: block;
-    box-sizing: border-box;
-    resize: none;
-    overflow-y: auto;
+  display: block;
+  box-sizing: border-box;
+  resize: none;
+  overflow-y: auto;
 }
 
 .beskrivelse::placeholder {
-    color: #FFFFFF;
-    font-size: 2.8vmin;
+  color: #ffffff;
+  font-size: 2.8vmin;
 }
 
 .filKnappBoks {
-    width: 69.8vw;
-    min-width: 69.8vw;
-    height: 8.8vh;
+  width: 69.8vw;
+  min-width: 69.8vw;
+  height: 8.8vh;
 
-    display: flex;
-    flex-direction: row;
-    overflow-x: auto;
-    overflow-y: hidden;
-    margin-bottom: 2vw;
-
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-bottom: 2vw;
 }
 
 input[type="file"] {
-    display: none;
+  display: none;
 }
 
 .fil {
-    background-color: #464646;
-    min-width: 17.45vw;
-    width: 17.45vw;
-    height: 8.8vh;
+  background-color: #464646;
+  min-width: 17.45vw;
+  width: 17.45vw;
+  height: 8.8vh;
 
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
 
-    border-style: none;
-    border-radius: 1.4vmin;
-    padding-left: 1.5vw;
-    margin-right: 1vw;
-    margin-bottom: 2vw;
+  border-style: none;
+  border-radius: 1.4vmin;
+  padding-left: 1.5vw;
+  margin-right: 1vw;
+  margin-bottom: 2vw;
 
-    color: #FFFFFF;
-    font-size: 2.5vmin;
-    cursor: pointer;
+  color: #ffffff;
+  font-size: 2.5vmin;
+  cursor: pointer;
 }
 
 .fil img {
-    width: 2.5vw;
-    height: auto;
-    aspect-ratio: 1/1;
+  width: 2.5vw;
+  height: auto;
+  aspect-ratio: 1/1;
 }
 
 .fil p {
-    padding-left: 1.3vw;
+  padding-left: 1.3vw;
 }
 
 .filNavn {
-    background-color: #464646;
-    min-width: 17.5vw;
-    width: 17.5vw;
-    height: 8.8vh;
+  background-color: #464646;
+  min-width: 17.5vw;
+  width: 17.5vw;
+  height: 8.8vh;
 
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
 
-    border-style: none;
-    border-radius: 1.4vmin;
+  border-style: none;
+  border-radius: 1.4vmin;
 
+  color: #ffffff;
+  font-size: 2.5vmin;
+  margin-right: 1vw;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0;
 
-    color: #FFFFFF;
-    font-size: 2.5vmin;
-    margin-right: 1vw;
-    margin-top: 0;
-    margin-bottom: 0;
-    padding: 0;
-
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .sendKnapp {
-    background-color: #3C5FB2;
-    width: 17.45vw;
-    height: 8.8vh;
+  background-color: #3c5fb2;
+  width: 17.45vw;
+  height: 8.8vh;
 
-    border-style: none;
-    border-radius: 1.6vmin;
+  border-style: none;
+  border-radius: 1.6vmin;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    color: #FFFFFF;
-    font-size: 2.5vmin;
+  color: #ffffff;
+  font-size: 2.5vmin;
 
-    cursor: pointer;
+  cursor: pointer;
 
-    transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .sendKnapp:active {
-    background-color: #304C8E;
+  background-color: #304c8e;
 }

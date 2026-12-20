@@ -1,3 +1,7 @@
+`npm install`
+
+`npm run format`
+
 # Steg uno
 
 - Brukeren:
