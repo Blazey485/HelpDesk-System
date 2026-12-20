@@ -29,17 +29,6 @@ if (ticket === 0) {
     INSERT INTO tickets (created, fag, sent_by, epost, status, topic, emergency, description, image)
     VALUES (?, ?,?, ?, ?, ?,?, ?, ?)
   `);
-	insert.run(
-		"9:20",
-		"Esport",
-		"Blazey",
-		"blazey@example.com",
-		"Ikke Åpnet",
-		"Skjerm",
-		"medium",
-		"GREIA IKKE FUNKA KA BOOM",
-		"imagelmk"
-	);
 }
 
 module.exports = db;
