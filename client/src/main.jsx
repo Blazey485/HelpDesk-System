@@ -24,6 +24,6 @@ const routing = createBrowserRouter([
   },
 ]);
 
-const rootLayout = createRoot(document.getElementById("root"));
+const root = createRoot(document.getElementById("root"));
 
-rootLayout.render(<RouterProvider router={routing}></RouterProvider>);
+root.render(<RouterProvider router={routing}></RouterProvider>);

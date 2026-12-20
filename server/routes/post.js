@@ -69,7 +69,7 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
     }
 
     const insert = db.prepare(`
-		INSERT INTO tickets (created, fag, sent_by, epost, status, topic, emergency, description, image)
+		INSERT INTO tickets (created, fag, sentBy, epost, status, topic, emergency, description, image)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ? )
 		`);
 

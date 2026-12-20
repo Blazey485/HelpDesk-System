@@ -38,9 +38,9 @@ const Forum = () => {
     oppdaterFilInput(nyeFiler);
   };
 
-  const updateStatus = async (send) => {
-    send.preventDefault();
-    const formData = new FormData(send.currentTarget);
+  const submitTicket = async (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
 
     try {
       const res = await fetch("/api", {
@@ -64,7 +64,7 @@ const Forum = () => {
       </div>
 
       <div className="forumSection">
-        <form className="forumBoks" onSubmit={(send) => updateStatus(send)}>
+        <form className="forumBoks" onSubmit={(event) => submitTicket(event)}>
           <input
             className="navnBoks inter"
             type="text"
@@ -109,9 +109,9 @@ const Forum = () => {
             name="beskrivelse"
             type="text"
             placeholder="Beskrivelse på problemet så detaljert som mulig + det du har prøvd"
-            onInput={(scale) => {
-              ((scale.currentTarget.style.height = "auto"),
-                (scale.currentTarget.style.height = `${scale.currentTarget.scrollHeight}px`));
+            onInput={(event) => {
+              ((event.currentTarget.style.height = "auto"),
+                (event.currentTarget.style.height = `${event.currentTarget.scrollHeight}px`));
             }}
           />
 
