@@ -1,19 +1,24 @@
 const express = require("express");
 const db = require("../database");
+const postJs = express.Router();
 
 const multer = require("multer");
+
+const path = require("path");
+
+let imgCounter = 0;
 
 const storage = multer.diskStorage({
 	destination: (req, file, cb) => {
 		cb(null, "uploads/");
 	},
 	filename: (req, file, cb) => {
-		cb(
-			null,
-			Date.now() + "-" + file.originalname.substring(0, 7)
-		);
+		imgCounter += 1;
+		const ext = path.extname(file.originalname);
+		cb(null, `img${imgCounter}${ext}`);
 	}
 });
+
 const upload = multer({
 	storage: storage,
 	// limits: { fileSize: 6144 * 6144 },
@@ -30,8 +35,6 @@ const upload = multer({
 	}
 });
 
-const postJs = express.Router();
-
 postJs.post("/", upload.array("bilde", 5), (req, res) => {
 	try {
 		const {
@@ -46,9 +49,7 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
 
 		const fileNames = (req.files ?? [])
 			.filter((images) => images.size > 0)
-			.map((images) => images.filename)
-			.join(", ");
-
+			.map((images) => images.filename);
 		const imageJSON = JSON.stringify(fileNames);
 
 		//re-assigner de til backend
