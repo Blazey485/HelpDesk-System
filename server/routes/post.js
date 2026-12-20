@@ -1,106 +1,94 @@
 const express = require("express");
 const db = require("../database");
+const postJs = express.Router();
 
 const multer = require("multer");
 
+const path = require("path");
+
+let imgCounter = 0;
+
 const storage = multer.diskStorage({
-	destination: (req, file, cb) => {
-		cb(null, "uploads/");
-	},
-	filename: (req, file, cb) => {
-		cb(
-			null,
-			Date.now() + "-" + file.originalname.substring(0, 7)
-		);
-	}
-});
-const upload = multer({
-	storage: storage,
-	// limits: { fileSize: 6144 * 6144 },
-	fileFilter: (req, file, cb) => {
-		if (file.mimetype.startsWith("image/")) {
-			cb(null, true);
-		} else {
-			cb(
-				new Error(
-					"venligst bare legge inn bilder som er støttet."
-				)
-			);
-		}
-	}
+  destination: (req, file, cb) => {
+    cb(null, "uploads/");
+  },
+  filename: (req, file, cb) => {
+    imgCounter += 1;
+    const ext = path.extname(file.originalname);
+    cb(null, `img${imgCounter}${ext}`);
+  },
 });
 
-const postJs = express.Router();
+const upload = multer({
+  storage: storage,
+  // limits: { fileSize: 6144 * 6144 },
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith("image/")) {
+      cb(null, true);
+    } else {
+      cb(new Error("venligst bare legge inn bilder som er støttet."));
+    }
+  },
+});
 
 postJs.post("/", upload.array("bilde", 5), (req, res) => {
-	try {
-		const {
-			// dette er variabler basert på taggen name på select. vi henter de inn her. se linje 31 f.eks inne på forum
-			navn,
-			fag,
-			epost,
-			tema,
-			hastighet,
-			beskrivelse
-		} = req.body;
+  try {
+    const {
+      // dette er variabler basert på taggen name på select. vi henter de inn her. se linje 31 f.eks inne på forum
+      navn,
+      fag,
+      epost,
+      tema,
+      hastighet,
+      beskrivelse,
+    } = req.body;
 
-		const fileNames = (req.files ?? [])
-			.filter((images) => images.size > 0)
-			.map((images) => images.filename)
-			.join(", ");
+    const fileNames = (req.files ?? [])
+      .filter((images) => images.size > 0)
+      .map((images) => images.filename);
+    const imageJSON = JSON.stringify(fileNames);
 
-		const imageJSON = JSON.stringify(fileNames);
+    //re-assigner de til backend
+    const sentBy = navn?.trim();
+    const topic = tema;
+    const emergency = hastighet;
+    const desc = beskrivelse?.trim();
+    const created = new Date().toLocaleString("en-GB", {
+      timeZone: "Europe/Oslo",
+      day: "2-digit",
+      month: "2-digit",
+      year: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    if (!fag || !sentBy || !epost || !topic || !emergency || !desc) {
+      return res.status(400).json({
+        error:
+          "Missing required fields: navn, fag, epost, tema, hastighet, beskrivelse",
+      });
+    }
 
-		//re-assigner de til backend
-		const sentBy = navn?.trim();
-		const topic = tema;
-		const emergency = hastighet;
-		const desc = beskrivelse?.trim();
-		const created = new Date().toLocaleString("en-GB", {
-			timeZone: "Europe/Oslo",
-			day: "2-digit",
-			month: "2-digit",
-			year: "2-digit",
-			hour: "2-digit",
-			minute: "2-digit"
-		});
-		if (
-			!fag ||
-			!sentBy ||
-			!epost ||
-			!topic ||
-			!emergency ||
-			!desc
-		) {
-			return res.status(400).json({
-				error:
-					"Missing required fields: navn, fag, epost, tema, hastighet, beskrivelse"
-			});
-		}
-
-		const insert = db.prepare(`
+    const insert = db.prepare(`
 		INSERT INTO tickets (created, fag, sent_by, epost, status, topic, emergency, description, image)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ? )
 		`);
 
-		insert.run(
-			created,
-			fag,
-			sentBy,
-			epost,
-			"Ikke Åpnet",
-			topic,
-			emergency,
-			desc,
-			imageJSON ?? null
-		);
+    insert.run(
+      created,
+      fag,
+      sentBy,
+      epost,
+      "Ikke Åpnet",
+      topic,
+      emergency,
+      desc,
+      imageJSON ?? null,
+    );
 
-		return res
-			.status(201)
-			.json({ message: "ticket created" });
-	} catch (err) {
-		console.error("Failed to create ticket:", err);
-		return res.status(500).json({ error: "Server Error" });
-	}
+    return res.status(201).json({ message: "ticket created" });
+  } catch (err) {
+    console.error("Failed to create ticket:", err);
+    return res.status(500).json({ error: "Server Error" });
+  }
 });
 module.exports = postJs;

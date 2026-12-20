@@ -24,3 +24,6 @@ npm-debug.log*
 .idea
 .vscode/*
 !.vscode/extensions.json
+
+# Local design docs
+TEAMS_WEBHOOK_IDEA.md
