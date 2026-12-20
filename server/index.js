@@ -18,6 +18,13 @@ app.use("/api", require("./routes/get"));
 app.use("/api", require("./routes/post"));
 app.use("/api", require("./routes/patch"));
 
+app.use((err, req, res, next) => {
+	if (err?.code === "LIMIT_UNEXPECTED_FILE") {
+		return res.status(400).json({ error: "Maks 5 bilder" });
+	}
+	next(err);
+});
+
 app.listen(PORT, () => {
 	console.log(
 		`Server listening on http://localhost:${PORT}`
