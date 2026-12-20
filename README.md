@@ -1,6 +1,14 @@
-`npm install`
+# Before pushing to branch
 
-`npm run format`
+- `npm install` in the repo root
+- Commit the setup files first (config, hook, workflow)
+- Teammates merge/push their open work before the big format commit
+- `npm run format` <- before `git add`
+- `git add .`
+- `git commit -m "message"`
+- `npm run format:check` passes with no complaints
+- Make a messy edit, press Ctrl+S, run `git diff`: only the messy edit shows up
+- `git push` to your branch
 
 # Steg uno
 
