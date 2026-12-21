@@ -15,7 +15,7 @@ const storage = multer.diskStorage({
   filename: (req, file, cb) => {
     imgCounter += 1;
     const ext = path.extname(file.originalname);
-    cb(null, `img${imgCounter}${ext}`);
+    cb(null, `image${imgCounter}${ext}`);
   },
 });
 
