@@ -6,16 +6,13 @@ const multer = require("multer");
 
 const path = require("path");
 
-let imgCounter = 0;
-
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, "uploads/");
   },
   filename: (req, file, cb) => {
-    imgCounter += 1;
     const ext = path.extname(file.originalname);
-    cb(null, `image${imgCounter}${ext}`);
+    cb(null, `image-${Date.now()}${ext}`);
   },
 });
 
