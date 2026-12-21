@@ -12,7 +12,7 @@ const storage = multer.diskStorage({
   },
   filename: (req, file, cb) => {
     const ext = path.extname(file.originalname);
-    cb(null, `image-${Date.now()}${ext}`);
+    cb(null, `image-${file.originalname}${ext}`);
   },
 });
 
