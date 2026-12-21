@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import "./Tailwind.css";
+import ImageModal from "./ImageModal";
 
 const statusBg = {
   "Ikke Åpnet": "bg-slate-950/70 text-slate-300 border-slate-700",
@@ -20,6 +21,7 @@ const AdminPanel = () => {
   document.title = "HELPDESK ADMIN";
 
   const [apiData, setApiData] = useState([]);
+  const [preview, setPreview] = useState(null);
 
   useEffect(() => {
     fetchApi();
@@ -150,13 +152,17 @@ const AdminPanel = () => {
                     <div className="bilder rounded-lg text-xs sm:text-sm ">
                       <span className="shrink-0">Bilder : </span>
 
-                      <div className="w-full min-w-0 bg-yellow-950 h-auto flex flex-wrap gap-2 p-2 rounded items-center">
+                      <div className="w-full min-w-0 bg-yellow-950 h-auto  justify-center flex flex-wrap gap-2 p-2 rounded items-center">
                         {data.forum?.bilde?.map((file) => (
                           <img
                             key={file}
                             src={`/uploads/${file}`}
                             alt={file}
-                            className="w-12 h-12 rounded-xl shrink-0 object-cover"
+                            className="w-24 h-24 flex items-center rounded-xl shrink-0 object-cover cursor-pointer"
+
+                            onClick={() => {
+                              setPreview(`/uploads/${file}`);
+                            }}
                           />
                         ))}
                       </div>
@@ -193,6 +199,10 @@ const AdminPanel = () => {
           </div>
         ))}
       </div>
+
+      {preview ? (
+        <ImageModal image={preview} onClose={() => setPreview(null)} />
+      ) : null}
     </div>
   );
 };
