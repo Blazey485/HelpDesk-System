@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import "./Tailwind.css";
-import ImageModal from "./ImageModal";
+import ImageModal from "./Component/ImageModal";
 
 const statusBg = {
   "Ikke Åpnet": "bg-slate-950/70 text-slate-300 border-slate-700",
