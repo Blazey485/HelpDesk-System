@@ -146,8 +146,8 @@ const Forum = () => {
           <span className="inter filHint ">
             Bare filer som er lokalt er tilgjenlig for å sendes. Hvis du prøver
             å legge til en fil som er på onedrive, icloud eller noen
-            skytjenester så vil det ikke funke.
-            <b>KLIKK ATTACHMENT FOR Å FJERNE DE </b>
+            skytjenester så vil det ikke funke.{" "}
+            <b className="text-yellow-300">KLIKK PÅ FILENE FOR Å FJERNE DE </b>
           </span>
 
           <button className="sendKnapp inter" type="submit">

@@ -266,7 +266,7 @@ body {
 .filKnappBoks {
   width: 69.8vw;
   min-width: 69.8vw;
-  height: 8.8vh;
+  height: 9vh;
 
   display: flex;
   flex-direction: row;
@@ -283,6 +283,8 @@ body {
   background-color: #545151a8;
   border-radius: 5px;
   padding: 10px;
+
+  margin-top: 5px;
 }
 
 input[type="file"] {
@@ -293,7 +295,7 @@ input[type="file"] {
   background-color: #464646;
   min-width: 17.45vw;
   width: 17.45vw;
-  height: 8.8vh;
+  height: 9vh;
 
   display: flex;
   flex-direction: row;
@@ -313,13 +315,15 @@ input[type="file"] {
 
 .fil img {
   width: 2.5vw;
+
   height: auto;
   aspect-ratio: 1/1;
 }
 
-.fil p {
+/* .fil p {
   padding-left: 1.3vw;
-}
+
+} */
 
 .filNavn {
   background-color: #464646;
