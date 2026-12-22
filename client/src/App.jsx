@@ -22,10 +22,6 @@ function App() {
           <p className="archivo">Logg inn</p>
         </button>
       </div>
-
-      <div className="bunn">
-        <p className="archivo">Nettside laget av Niksan og Zulihan 2IMIT</p>
-      </div>
     </div>
   );
 }

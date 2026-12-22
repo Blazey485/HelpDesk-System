@@ -1,0 +1,20 @@
+/* Global layout and shared styles */
+
+body {
+  margin: 0;
+  padding: 0;
+
+  background-color: #000000;
+}
+
+.tittel {
+  width: 100vw;
+  height: 29vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 12vmin;
+  color: #ffffff;
+}
