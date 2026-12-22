@@ -3,7 +3,7 @@ const db = require("../database");
 
 const router = express.Router();
 
-function parseIMG(raw) {
+function parseImg(raw) {
   if (!raw) return [];
   if (Array.isArray(raw)) return raw;
   try {
@@ -27,13 +27,13 @@ router.get("/", (req, res) => {
       created: data.created,
       fag: data.fag,
       epost: data.epost,
-      sentBy: data.sent_by,
+      sentBy: data.sentBy,
       statusInfo: data.status,
       forum: {
         topic: data.topic,
         emergency: data.emergency,
         desc: data.description,
-        bilde: parseIMG(data.image),
+        bilde: parseImg(data.image),
       },
     }));
 
@@ -47,26 +47,26 @@ router.get("/", (req, res) => {
 
 router.get("/:id", (req, res) => {
   try {
-    const idPage = db
+    const ticketRow = db
       .prepare("SELECT * FROM tickets WHERE id = ?")
       .get(req.params.id);
 
-    if (!idPage) {
+    if (!ticketRow) {
       return res.status(404).json({ error: "Ticket not found" });
     }
 
     const ticket = {
-      ticketId: String(idPage.id),
-      created: idPage.created,
-      fag: idPage.fag,
-      epost: idPage.epost,
-      sentBy: idPage.sent_by,
-      statusInfo: idPage.status,
+      ticketId: String(ticketRow.id),
+      created: ticketRow.created,
+      fag: ticketRow.fag,
+      epost: ticketRow.epost,
+      sentBy: ticketRow.sentBy,
+      statusInfo: ticketRow.status,
       forum: {
-        topic: idPage.topic,
-        emergency: idPage.emergency,
-        desc: idPage.description,
-        bilde: parseIMG(idPage.image),
+        topic: ticketRow.topic,
+        emergency: ticketRow.emergency,
+        desc: ticketRow.description,
+        bilde: parseImg(ticketRow.image),
       },
     };
 

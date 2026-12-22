@@ -38,9 +38,9 @@ const Forum = () => {
     oppdaterFilInput(nyeFiler);
   };
 
-  const updateStatus = async (send) => {
-    send.preventDefault();
-    const formData = new FormData(send.currentTarget);
+  const submitTicket = async (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
 
     try {
       const res = await fetch("/api", {
@@ -64,7 +64,7 @@ const Forum = () => {
       </div>
 
       <div className="forumSection">
-        <form className="forumBoks" onSubmit={(send) => updateStatus(send)}>
+        <form className="forumBoks" onSubmit={(event) => submitTicket(event)}>
           <input
             className="navnBoks inter"
             type="text"
@@ -109,13 +109,13 @@ const Forum = () => {
             name="beskrivelse"
             type="text"
             placeholder="Beskrivelse på problemet så detaljert som mulig + det du har prøvd"
-            onInput={(scale) => {
-              ((scale.currentTarget.style.height = "auto"),
-                (scale.currentTarget.style.height = `${scale.currentTarget.scrollHeight}px`));
+            onInput={(event) => {
+              ((event.currentTarget.style.height = "auto"),
+                (event.currentTarget.style.height = `${event.currentTarget.scrollHeight}px`));
             }}
           />
 
-          <div className="filKnappBoks">
+          <div className="filKnappBoks ">
             <label htmlFor="fileUpload" className="fil">
               <img src={paperclip}></img>
               <p className="inter">Last opp bilder</p>
@@ -143,14 +143,17 @@ const Forum = () => {
             ))}
           </div>
 
+          <span className="inter filHint ">
+            Bare filer som er lokalt er tilgjenlig for å sendes. Hvis du prøver
+            å legge til en fil som er på onedrive, icloud eller noen
+            skytjenester så vil det ikke funke.{" "}
+            <b className="text-yellow-300">KLIKK PÅ FILENE FOR Å FJERNE DE </b>
+          </span>
+
           <button className="sendKnapp inter" type="submit">
             Send
           </button>
         </form>
-      </div>
-
-      <div className="bunn">
-        <p className="inter">Nettside laget av Niksan og Zulihan 2IMIT</p>
       </div>
     </div>
   );

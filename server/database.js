@@ -9,7 +9,7 @@ db.exec(
    id INTEGER PRIMARY KEY AUTOINCREMENT,
    created TEXT NOT NULL,
    fag TEXT NOT NULL,
-   sent_by TEXT NOT NULL,
+   sentBy TEXT NOT NULL,
    epost TEXT NOT NULL,
    status TEXT NOT NULL,
    topic TEXT NOT NULL,
@@ -24,7 +24,7 @@ const { ticket } = db.prepare("SELECT COUNT(*) AS ticket FROM tickets").get();
 
 if (ticket === 0) {
   const insert = db.prepare(`
-    INSERT INTO tickets (created, fag, sent_by, epost, status, topic, emergency, description, image)
+    INSERT INTO tickets (created, fag, sentBy, epost, status, topic, emergency, description, image)
     VALUES (?, ?,?, ?, ?, ?,?, ?, ?)
   `);
 }

@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import "./Tailwind.css";
+import ImageModal from "./Component/ImageModal";
 
-const STATUS_BG = {
+const statusBg = {
   "Ikke Åpnet": "bg-slate-950/70 text-slate-300 border-slate-700",
   Opened: "bg-violet-800 text-white border-violet-400/40",
   "Working On": "bg-amber-600 text-zinc-950 border-amber-700/40",
@@ -10,7 +11,7 @@ const STATUS_BG = {
 
   Dropped: "bg-red-950 text-red-100 border-red-600/50",
 };
-const EMERGENCY_BG = {
+const emergencyBg = {
   høy: "bg-red-600 text-white border border-red-300/60 ring-1 ring-red-500/50",
   middels: "bg-orange-500 text-zinc-950 border border-orange-200/60",
   lav: "bg-sky-900/90 text-sky-100 border border-sky-500/40",
@@ -20,14 +21,15 @@ const AdminPanel = () => {
   document.title = "HELPDESK ADMIN";
 
   const [apiData, setApiData] = useState([]);
+  const [preview, setPreview] = useState(null);
 
   useEffect(() => {
-    fetchAPI();
-    const id = setInterval(fetchAPI, 10000);
+    fetchApi();
+    const id = setInterval(fetchApi, 10000);
     return () => clearInterval(id);
   }, []);
 
-  const fetchAPI = async () => {
+  const fetchApi = async () => {
     try {
       const data = await fetch("/api");
 
@@ -48,9 +50,9 @@ const AdminPanel = () => {
     }
   };
 
-  const updateStatus = async (send, id) => {
-    send.preventDefault();
-    const status = send.currentTarget.status.value;
+  const updateStatus = async (event, id) => {
+    event.preventDefault();
+    const status = event.currentTarget.status.value;
 
     try {
       const res = await fetch(`/api/${id}`, {
@@ -105,7 +107,7 @@ const AdminPanel = () => {
           <div key={data.ticketId} className="h-full w-full rounded-xl">
             <form
               className="h-full"
-              onSubmit={(send) => updateStatus(send, data.ticketId)}
+              onSubmit={(event) => updateStatus(event, data.ticketId)}
             >
               <section className="flex h-full flex-col bg-zinc-900 text-white font-sans text-sm sm:text-base font-medium leading-relaxed rounded-xl">
                 {""}
@@ -113,11 +115,11 @@ const AdminPanel = () => {
                 <div className="flex h-full flex-col gap-2 rounded-xl border-2 p-3 w-full max-w-sm">
                   {""}
 
-                  <div className="TOP_SECTION rounded-lg text-base sm:text-lg">
+                  <div className="topSection rounded-lg text-base sm:text-lg">
                     <div className="flex items-center justify-between rounded-lg bg-gray-800 text-white">
                       <span className="pl-1">#{data.ticketId}</span>
                       <span
-                        className={`${EMERGENCY_BG[data.forum?.emergency] ?? EMERGENCY_BG["lav"]} p-1 rounded-md inline-flex h-7 w-30 items-center justify-center text-lg font-bold `}
+                        className={`${emergencyBg[data.forum?.emergency] ?? emergencyBg["lav"]} p-1 rounded-md inline-flex h-7 w-30 items-center justify-center text-lg font-bold `}
                       >
                         {data.forum?.emergency}
                       </span>
@@ -129,19 +131,19 @@ const AdminPanel = () => {
 
                   {""}
                   <div className="bg-slate-900/50 border-2 border-white/10 p-3 rounded-xl shadow-lg">
-                    <div className="ABOUT rounded-lg text-sm sm:text-base">
+                    <div className="about rounded-lg text-sm sm:text-base">
                       <span>Tema : {data.forum?.topic}</span>
                       <br />
                       <span>Fag : {data.fag}</span>
                     </div>
-                    <div className="CONTACTS rounded-lg text-xs sm:text-sm">
+                    <div className="contacts rounded-lg text-xs sm:text-sm">
                       <span>Navn : {data.sentBy}</span>
                       <br />
                       <span>epost: {data.epost}</span>
                     </div>
 
                     {""}
-                    <div className="DESC rounded-lg text-sm sm:text-base">
+                    <div className="desc rounded-lg text-sm sm:text-base">
                       <span>Forklaring på problemet</span>
                       <br />
                       <span>{data.forum?.desc}</span>
@@ -150,25 +152,29 @@ const AdminPanel = () => {
                     <div className="bilder rounded-lg text-xs sm:text-sm ">
                       <span className="shrink-0">Bilder : </span>
 
-                      <div className="w-full min-w-0 bg-yellow-950 h-auto flex flex-wrap gap-2 p-2 rounded items-center">
+                      <div className="w-full min-w-0 bg-yellow-950 h-auto  justify-center flex flex-wrap gap-2 p-2 rounded items-center">
                         {data.forum?.bilde?.map((file) => (
                           <img
                             key={file}
                             src={`/uploads/${file}`}
                             alt={file}
-                            className="w-12 h-12 rounded-xl shrink-0 object-cover"
+                            className="w-24 h-24 flex items-center rounded-xl shrink-0 object-cover cursor-pointer"
+
+                            onClick={() => {
+                              setPreview(`/uploads/${file}`);
+                            }}
                           />
                         ))}
                       </div>
                     </div>
 
-                    <div className="statusbar rounded-lg text-sm sm:text-base mt-auto ">
+                    <div className="statusBar rounded-lg text-sm sm:text-base mt-auto ">
                       <span>Status: </span>
                       <br />
                       <div className="flex items-stretch gap-2 h-12 rounded-lg text-white ">
                         <select
                           name="status"
-                          className={`${STATUS_BG[data.statusInfo] ?? STATUS_BG["Ikke Åpnet"]} flex-7 min-w-0 rounded-md pl-1`}
+                          className={`${statusBg[data.statusInfo] ?? statusBg["Ikke Åpnet"]} flex-7 min-w-0 rounded-md pl-1`}
                           defaultValue={data.statusInfo}
                         >
                           <option value="Ikke Åpnet">Ikke Åpent</option>
@@ -193,6 +199,10 @@ const AdminPanel = () => {
           </div>
         ))}
       </div>
+
+      {preview ? (
+        <ImageModal image={preview} onClose={() => setPreview(null)} />
+      ) : null}
     </div>
   );
 };

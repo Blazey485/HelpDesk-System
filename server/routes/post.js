@@ -6,16 +6,13 @@ const multer = require("multer");
 
 const path = require("path");
 
-let imgCounter = 0;
-
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, "uploads/");
   },
   filename: (req, file, cb) => {
-    imgCounter += 1;
     const ext = path.extname(file.originalname);
-    cb(null, `img${imgCounter}${ext}`);
+    cb(null, `image-${file.originalname}${ext}`);
   },
 });
 
@@ -69,7 +66,7 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
     }
 
     const insert = db.prepare(`
-		INSERT INTO tickets (created, fag, sent_by, epost, status, topic, emergency, description, image)
+		INSERT INTO tickets (created, fag, sentBy, epost, status, topic, emergency, description, image)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ? )
 		`);
 
