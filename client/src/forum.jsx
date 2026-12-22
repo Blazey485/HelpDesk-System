@@ -155,10 +155,6 @@ const Forum = () => {
           </button>
         </form>
       </div>
-
-      <div className="bunn">
-        <p className="inter">Nettside laget av Niksan og Zulihan 2IMIT</p>
-      </div>
     </div>
   );
 };
