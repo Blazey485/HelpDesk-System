@@ -272,7 +272,17 @@ body {
   flex-direction: row;
   overflow-x: auto;
   overflow-y: hidden;
+}
+
+.filHint {
+  color: #ffffff;
+  font-size: 1.6vmin;
+  line-height: 1.35;
+  max-width: 69.8vw;
   margin-bottom: 2vw;
+  background-color: #545151a8;
+  border-radius: 5px;
+  padding: 10px;
 }
 
 input[type="file"] {
