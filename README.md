@@ -2,7 +2,7 @@
 
 # Help Desk System
 
-A ticketing system currently under development under the **MIT License**—feel free to use and adapt the code. As of December 20, 2026, it is primarily built for our school's esports team.
+A ticketing system currently under development under the **[MIT License](./LICENSE)**—feel free to use and adapt the code. As of December 20, 2026, it is primarily built for our school's esports team.
 
 ## Project Structure
 
@@ -67,6 +67,8 @@ You need **two terminal windows** running at the same time:
    Runs at `http://localhost:8080/api`
 
 ## Contributing & Rules
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full contribution guidelines.
 
 1. **Naming:** Use `camelCase` for variables shared across multiple files.
    - `helloWorld` ✅
