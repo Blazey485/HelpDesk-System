@@ -2,7 +2,7 @@
 
 # Help Desk System
 
-A ticketing system currently under development under the **[MIT License](./LICENSE)**—feel free to use and adapt the code. As of December 20, 2026, it is primarily built for our school's esports team.
+A ticketing system currently under development under the **[MIT License](./LICENSE)** feel free to use and adapt the code. As of December 20, 2026, it is primarily built for our school's esports team.
 
 ## Project Structure
 
