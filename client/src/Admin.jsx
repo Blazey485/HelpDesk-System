@@ -95,7 +95,7 @@ const AdminPanel = () => {
       </h1>
 
       {/*! for senere bruk hvor jeg kan liksom si hvor mange tickets det finnes.  */}
-      <div className="text-white flex gap-2.5">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 px-3 py-1 text-xs text-white sm:px-4 sm:text-sm">
         <span>Total biletter</span>
         <span>ikke åpnet</span>
         <span>underarbeid</span>
@@ -103,7 +103,7 @@ const AdminPanel = () => {
         <span>droppet</span>
       </div>
 
-      <div className="mx-auto my-2 grid w-full max-w-10xl grid-cols-1 gap-4 px-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 justify-items-center rounded-xl ">
+      <div className="mx-auto my-2 grid w-full max-w-7xl grid-cols-1 gap-4 px-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 rounded-xl ">
         {apiData.map((data) => (
           <div key={data.ticketId} className="h-full w-full rounded-xl">
             <form
@@ -113,7 +113,7 @@ const AdminPanel = () => {
               <section className="flex h-full w-full flex-col bg-zinc-900 text-white font-sans text-sm sm:text-base font-medium leading-relaxed rounded-xl">
                 {""}
 
-                <div className="flex h-full w-full flex-col gap-2 rounded-xl border-2 p-3">
+                <div className="flex h-full w-full flex-col gap-2 overflow-hidden rounded-xl border-2 p-2.5 sm:p-3">
                   {""}
 
                   <div className="topSection rounded-lg text-base sm:text-lg">
@@ -131,8 +131,8 @@ const AdminPanel = () => {
                   </div>
 
                   {""}
-                  <div className="about rounded-lg text-sm sm:text-base">
-                    <span>Tema : {data.forum?.topic}</span>
+                  <div className="about min-w-0 rounded-lg text-sm sm:text-base">
+                    <span className="">Tema : {data.forum?.topic}</span>
                     <br />
                     <span>Fag : {data.fag}</span>
                   </div>
@@ -149,12 +149,12 @@ const AdminPanel = () => {
                   </div>
 
                   {""}
-                  <div className="desc rounded-lg text-sm sm:text-base  flex flex-col bg-gray-300 p-1 mt-2 text-black">
+                  <div className="desc rounded-lg text-sm sm:text-base  flex flex-col bg-gray-300 p-1 mt-2 text-white ">
                     <span className="min-w-0 wrap-break-words">
                       Forklaring på problemet:
                     </span>
 
-                    <span className="min-w-0 wrap-break-words rounded-lg bg-amber-50 p-1">
+                    <span className="min-w-0 wrap-anywhere rounded-lg bg-black p-1 flex overflow-auto">
                       {data.forum?.desc}
                     </span>
                   </div>
@@ -162,14 +162,14 @@ const AdminPanel = () => {
                   <div className="bilder rounded-lg text-xs sm:text-sm ">
                     <span className="shrink-0">Bilder : </span>
 
-                    <div className="w-full min-w-0 bg-yellow-950 h-auto  justify-center flex flex-wrap gap-2 p-2 rounded items-center">
-                      <div className=" flex justify-center gap-4">
+                    <div className="w-full min-w-0 bg-yellow-950 h-auto  justify-center flex flex-wrap p-2 rounded items-center">
+                      <div className=" flex justify-center gap-4 flex-wrap">
                         {data.forum?.bilde?.map((file) => (
                           <img
                             key={file}
                             src={`/uploads/${file}`}
                             alt={file}
-                            className=" w-19 pl-0.5 pr-0.5 h-12 flex items-center rounded-xl shrink-0 object-cover cursor-pointer"
+                            className=" max-w-19 pl-0.5 pr-0.5 h-12 flex items-center rounded-xl shrink-0 object-cover cursor-pointer"
 
                             onClick={() => {
                               setPreview(`/uploads/${file}`);
@@ -186,7 +186,7 @@ const AdminPanel = () => {
                     <div className="flex items-stretch gap-2 h-12 rounded-lg text-white ">
                       <select
                         name="status"
-                        className={`${statusBg[data.statusInfo] ?? statusBg["Ikke Åpnet"]} flex-7 min-w-0 rounded-md pl-1`}
+                        className={`${statusBg[data.statusInfo] ?? statusBg["Ikke Åpnet"]} inline-flex shrink-0 flex-7 min-w-0 rounded-md pl-1`}
                         defaultValue={data.statusInfo}
                       >
                         <option value="Ikke Åpnet">Ikke Åpent</option>
