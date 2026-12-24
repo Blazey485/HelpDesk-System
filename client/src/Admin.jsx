@@ -22,6 +22,11 @@ const AdminPanel = () => {
 
   const [apiData, setApiData] = useState([]);
   const [preview, setPreview] = useState(null);
+  // expandedIds: { [ticketId]: true/false } — which cards have their desc open
+  const [expandedIds, setExpandedIds] = useState({});
+
+  const toggleDesc = (id) =>
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
 
   useEffect(() => {
     fetchApi();
@@ -149,12 +154,19 @@ const AdminPanel = () => {
                   </div>
 
                   {""}
-                  <div className="desc rounded-lg text-sm sm:text-base  flex flex-col bg-gray-300 p-1 mt-2 text-white ">
-                    <span className="min-w-0 wrap-break-words">
-                      Forklaring på problemet:
-                    </span>
+                  <div className="desc rounded-lg text-sm sm:text-base  flex flex-col bg-gray-300 p-1 mt-2 text-black ">
+                    <div className="flex gap-6">
+                      <span className="min-w-0 flex-1">
+                        Forklaring på problemet:
+                      </span>
+                      <button className="shrink-0 bg-gray-300">
+                        <span className="inline-block rotate-90 transition-transform">
+                          &gt;
+                        </span>
+                      </button>
+                    </div>
 
-                    <span className="min-w-0 wrap-anywhere rounded-lg bg-black p-1 flex overflow-auto">
+                    <span className="min-w-0 wrap-anywhere rounded-lg bg-black p-1 flex overflow-auto text-white">
                       {data.forum?.desc}
                     </span>
                   </div>
