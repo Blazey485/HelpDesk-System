@@ -162,21 +162,18 @@ const AdminPanel = () => {
                   <div className="bilder rounded-lg text-xs sm:text-sm ">
                     <span className="shrink-0">Bilder : </span>
 
-                    <div className="w-full min-w-0 bg-yellow-950 h-auto  justify-center flex flex-wrap p-2 rounded items-center">
-                      <div className=" flex justify-center gap-4 flex-wrap">
-                        {data.forum?.bilde?.map((file) => (
-                          <img
-                            key={file}
-                            src={`/uploads/${file}`}
-                            alt={file}
-                            className=" max-w-19 pl-0.5 pr-0.5 h-12 flex items-center rounded-xl shrink-0 object-cover cursor-pointer"
-
-                            onClick={() => {
-                              setPreview(`/uploads/${file}`);
-                            }}
-                          />
-                        ))}
-                      </div>
+                    <div className="flex w-full min-w-0 gap-2 rounded bg-yellow-950 p-2">
+                      {data.forum?.bilde?.map((file) => (
+                        <img
+                          key={file}
+                          src={`/uploads/${file}`}
+                          alt={file}
+                          className=" max-h-24 min-w-0 flex-1 cursor-pointer rounded-xl object-cover"
+                          onClick={() => {
+                            setPreview(`/uploads/${file}`);
+                          }}
+                        />
+                      ))}
                     </div>
                   </div>
 
