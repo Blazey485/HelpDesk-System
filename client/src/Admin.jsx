@@ -22,11 +22,7 @@ const AdminPanel = () => {
 
   const [apiData, setApiData] = useState([]);
   const [preview, setPreview] = useState(null);
-  // expandedIds: { [ticketId]: true/false } — which cards have their desc open
-  const [expandedIds, setExpandedIds] = useState({});
-
-  const toggleDesc = (id) =>
-    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  const [desc, setDesc] = useState(null);
 
   useEffect(() => {
     fetchApi();
@@ -159,16 +155,26 @@ const AdminPanel = () => {
                       <span className="min-w-0 flex-1">
                         Forklaring på problemet:
                       </span>
-                      <button className="shrink-0 bg-gray-300">
+                      <button
+                        //TODO actually icon instead of the flipped >_< aka &gt;
+                        type="button"
+                        className="shrink-0 bg-gray-300 cursor-pointer"
+                        onClick={() =>
+                          desc === data.ticketId
+                            ? setDesc(null)
+                            : setDesc(data.ticketId)
+                        }
+                      >
                         <span className="inline-block rotate-90 transition-transform">
                           &gt;
                         </span>
                       </button>
                     </div>
-
-                    <span className="min-w-0 wrap-anywhere rounded-lg bg-black p-1 flex overflow-auto text-white">
-                      {data.forum?.desc}
-                    </span>
+                    {desc === data.ticketId && (
+                      <span className="min-w-0 flex-col wrap-anywhere rounded-lg bg-black p-1 flex overflow-auto text-white">
+                        {data.forum?.desc}
+                      </span>
+                    )}
                   </div>
 
                   <div className="bilder rounded-lg text-xs sm:text-sm ">
