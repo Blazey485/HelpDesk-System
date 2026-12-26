@@ -5,6 +5,7 @@ import { createBrowserRouter, RouterProvider, Outlet } from "react-router";
 import App from "./App.jsx";
 import AdminPanel from "./Admin.jsx";
 import ContactUs from "./Component/ContactUs";
+import TicketCard from "./Component/TicketCard.jsx";
 
 const RootApp = () => {
   return (
