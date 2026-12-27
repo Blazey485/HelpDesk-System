@@ -32,7 +32,17 @@ const ContactUs = () => {
 
       <footer className="mx-auto mt-6 max-w-3xl border-t border-zinc-700 pt-3 text-xs text-zinc-500">
         <p>© {year} HelpDesk. Alle rettigheter forbeholdt.</p>
-        <p>Nettside laget av Niksan og Zulihan 2IMIT</p>
+        <p>
+          Nettside laget av{" "}
+          <a href="https://github.com/Blazey485" className="cursor-pointer">
+            <u>Blazey485</u>
+          </a>{" "}
+          og{" "}
+          <a href="https://github.com/zuli09">
+            <u>Zuli09</u>
+          </a>{" "}
+          fra 2IT
+        </p>
       </footer>
     </section>
   );

@@ -2,26 +2,14 @@ import { useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import "./Tailwind.css";
 import ImageModal from "./Component/ImageModal";
-
-const statusBg = {
-  "Ikke Åpnet": "bg-slate-950/70 text-slate-300 border-slate-700",
-  Opened: "bg-violet-800 text-white border-violet-400/40",
-  "Working On": "bg-amber-600 text-zinc-950 border-amber-700/40",
-  Finished: "bg-emerald-800 text-white border-emerald-400/40",
-
-  Dropped: "bg-red-950 text-red-100 border-red-600/50",
-};
-const emergencyBg = {
-  høy: "bg-red-600 text-white border border-red-300/60 ring-1 ring-red-500/50",
-  middels: "bg-orange-500 text-zinc-950 border border-orange-200/60",
-  lav: "bg-sky-900/90 text-sky-100 border border-sky-500/40",
-};
+import TicketCard from "./Component/TicketCard";
 
 const AdminPanel = () => {
-  document.title = "HELPDESK ADMIN";
+  document.title = "HELPDESK [ADMIN]";
 
   const [apiData, setApiData] = useState([]);
   const [preview, setPreview] = useState(null);
+  const [desc, setDesc] = useState(null);
 
   useEffect(() => {
     fetchApi();
@@ -94,7 +82,8 @@ const AdminPanel = () => {
         <p> Husk å klikke send inn ellers så blir det ikke registered</p>
       </h1>
 
-      <div className="text-white flex gap-2.5">
+      {/*! for senere bruk hvor jeg kan liksom si hvor mange tickets det finnes.  */}
+      <div className="flex flex-wrap gap-x-3 gap-y-1 px-3 py-1 text-xs text-white sm:px-4 sm:text-sm">
         <span>Total biletter</span>
         <span>ikke åpnet</span>
         <span>underarbeid</span>
@@ -102,101 +91,16 @@ const AdminPanel = () => {
         <span>droppet</span>
       </div>
 
-      <div className="mx-auto my-2 grid w-full max-w-7xl grid-cols-1 gap-4 px-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 justify-items-center rounded-xl">
+      <div className="mx-auto my-2 grid w-full max-w-7xl grid-cols-1 gap-4 px-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 rounded-xl ">
         {apiData.map((data) => (
-          <div key={data.ticketId} className="h-full w-full rounded-xl">
-            <form
-              className="h-full"
-              onSubmit={(event) => updateStatus(event, data.ticketId)}
-            >
-              <section className="flex h-full flex-col bg-zinc-900 text-white font-sans text-sm sm:text-base font-medium leading-relaxed rounded-xl">
-                {""}
-
-                <div className="flex h-full flex-col gap-2 rounded-xl border-2 p-3 w-full max-w-sm">
-                  {""}
-
-                  <div className="topSection rounded-lg text-base sm:text-lg">
-                    <div className="flex items-center justify-between rounded-lg bg-gray-800 text-white">
-                      <span className="pl-1">#{data.ticketId}</span>
-                      <span
-                        className={`${emergencyBg[data.forum?.emergency] ?? emergencyBg["lav"]} p-1 rounded-md inline-flex h-7 w-30 items-center justify-center text-lg font-bold `}
-                      >
-                        {data.forum?.emergency}
-                      </span>
-                    </div>
-                    <span className="block mt-1 text-xs leading-tight">
-                      Laget: {data.created}
-                    </span>
-                  </div>
-
-                  {""}
-                  <div className="bg-slate-900/50 border-2 border-white/10 p-3 rounded-xl shadow-lg">
-                    <div className="about rounded-lg text-sm sm:text-base">
-                      <span>Tema : {data.forum?.topic}</span>
-                      <br />
-                      <span>Fag : {data.fag}</span>
-                    </div>
-                    <div className="contacts rounded-lg text-xs sm:text-sm">
-                      <span>Navn : {data.sentBy}</span>
-                      <br />
-                      <span>epost: {data.epost}</span>
-                    </div>
-
-                    {""}
-                    <div className="desc rounded-lg text-sm sm:text-base">
-                      <span>Forklaring på problemet</span>
-                      <br />
-                      <span>{data.forum?.desc}</span>
-                    </div>
-
-                    <div className="bilder rounded-lg text-xs sm:text-sm ">
-                      <span className="shrink-0">Bilder : </span>
-
-                      <div className="w-full min-w-0 bg-yellow-950 h-auto  justify-center flex flex-wrap gap-2 p-2 rounded items-center">
-                        {data.forum?.bilde?.map((file) => (
-                          <img
-                            key={file}
-                            src={`/uploads/${file}`}
-                            alt={file}
-                            className="w-24 h-24 flex items-center rounded-xl shrink-0 object-cover cursor-pointer"
-
-                            onClick={() => {
-                              setPreview(`/uploads/${file}`);
-                            }}
-                          />
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="statusBar rounded-lg text-sm sm:text-base mt-auto ">
-                      <span>Status: </span>
-                      <br />
-                      <div className="flex items-stretch gap-2 h-12 rounded-lg text-white ">
-                        <select
-                          name="status"
-                          className={`${statusBg[data.statusInfo] ?? statusBg["Ikke Åpnet"]} flex-7 min-w-0 rounded-md pl-1`}
-                          defaultValue={data.statusInfo}
-                        >
-                          <option value="Ikke Åpnet">Ikke Åpent</option>
-                          <option value="Opened">Opened</option>
-                          <option value="Working On">Working On</option>
-                          <option value="Finished">Finished</option>
-                          <option value="Dropped">Dropped</option>
-                        </select>
-
-                        <button
-                          type="submit"
-                          className=" bg-amber-200 text-black font-black cursor-pointer flex-4 min-w-0 h-12 rounded-md whitespace-nowrap "
-                        >
-                          Send Inn
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            </form>
-          </div>
+          <TicketCard
+            key={data.ticketId}
+            data={data}
+            updateStatus={updateStatus}
+            setPreview={setPreview}
+            desc={desc}
+            setDesc={setDesc}
+          />
         ))}
       </div>
 
