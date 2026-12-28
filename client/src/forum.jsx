@@ -87,19 +87,23 @@ const Forum = () => {
             required
           />
 
-          <input
-            type="number"
-            name="pcId"
-            required
-            placeholder="Hva er numberet på PC-en dette gjelder?"
-            min="0"
-            max={antallPC}
-          />
+          <div className="PC inter">
+            <input
+              className="pcBoks inter"
+              type="number"
+              name="pcId"
+              required
+              placeholder="PC-nummer"
+              aria-label="PC-nummer"
+              min="0"
+              max={antallPC}
+            />
 
-          <select className="fag inter" name="fag" required>
-            <option value="">Fag</option>
-            <option value="esport">E-sport</option>
-          </select>
+            <select className="fag inter" name="fag" required>
+              <option value="">Fag</option>
+              <option value="esport">E-sport</option>
+            </select>
+          </div>
 
           <select className="tema inter" name="tema" required>
             <option value="">Tema</option>

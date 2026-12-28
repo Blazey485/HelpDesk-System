@@ -66,6 +66,58 @@
   font-size: 2.8vmin;
 }
 
+/* PC number + Fag on the same row */
+.PC {
+  width: 69.8vw;
+
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+
+  margin-bottom: 2vw;
+}
+
+.pcBoks {
+  background-color: #464646;
+  width: 17.45vw;
+  height: 8.5vh;
+
+  border-style: none;
+  border-radius: 1.6vmin;
+  padding-left: 2vw;
+  margin-right: 1vw;
+  box-sizing: border-box;
+
+  color: #ffffff;
+  font-weight: normal;
+  font-size: 2.5vmin;
+}
+
+.pcBoks::placeholder {
+  color: #ffffff;
+  font-size: 2.8vmin;
+}
+
+.pcBoks::-webkit-inner-spin-button {
+  -webkit-appearance: inner-spin-button;
+  width: 2vw;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.pcBoks:focus {
+  outline: 2px solid #3c5fb2;
+  outline-offset: -2px;
+}
+
+/* Fag select fills the rest of the row */
+.PC .fag {
+  flex: 1;
+  width: auto;
+  margin-bottom: 0;
+  font-weight: normal;
+}
+
 .fag,
 .tema,
 .hastighet {
