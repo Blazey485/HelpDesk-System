@@ -10,12 +10,12 @@ body {
 
 .tittel {
   width: 100vw;
-  height: 29vh;
+  height: 10vh;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  font-size: 12vmin;
+  font-size: 10vmin;
   color: #ffffff;
 }

@@ -1,6 +1,7 @@
 import { useState } from "react"; // Funkjson som lar nettsiden lagre info og oppdatere nettsiden når infoen endrer seg
 import paperclip from "../../Bilder/paperclip.svg";
 import toast, { Toaster } from "react-hot-toast";
+import RuleBook from "./Component/RuleBook";
 
 const Forum = () => {
   const [filer, setFiler] = useState([]);
@@ -58,11 +59,14 @@ const Forum = () => {
   return (
     <div>
       <Toaster position="bottom-center" />
-
-      <div className="tittel">
-        <p className="inter">Navn og skole e-post</p>
+      <div className="flex-col flex-5">
+        <div className="tittel">
+          <p className="inter text-7xl">
+            Send inn en <b>Ticket</b> til IT {":)"}
+          </p>
+        </div>
+        <RuleBook></RuleBook>
       </div>
-
       <div className="forumSection">
         <form className="forumBoks" onSubmit={(event) => submitTicket(event)}>
           <input
