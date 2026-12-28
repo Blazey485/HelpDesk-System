@@ -7,20 +7,23 @@ import RuleBook from "./Component/RuleBook";
 const antallPC = 15;
 
 const Forum = () => {
+  const [pcValue, setPcValue] = useState(0);
   const [filer, setFiler] = useState([]);
-
+  //- Naming of the files
   const oppdaterFilInput = (nyeFiler) => {
     const dataTransfer = new DataTransfer();
     nyeFiler.forEach((fil) => dataTransfer.items.add(fil));
     document.getElementById("fileUpload").files = dataTransfer.files;
   };
 
+  //- remove the attached files
   const fjernFil = (index) => {
     const nyeFiler = filer.filter((_, filIndex) => filIndex !== index);
     setFiler(nyeFiler);
     oppdaterFilInput(nyeFiler);
   };
 
+  //- picture attaching code
   const leggTilFiler = (valgteFiler) => {
     const alleFiler = [...filer, ...Array.from(valgteFiler)];
     const unikeFiler = alleFiler.filter(
@@ -42,10 +45,11 @@ const Forum = () => {
     oppdaterFilInput(nyeFiler);
   };
 
+  //- to post the forum data to backend
   const submitTicket = async (event) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     try {
       const res = await fetch("/api", {
         method: "POST",
@@ -54,11 +58,29 @@ const Forum = () => {
       if (!res.ok) throw new Error("feil med frontend skjekk");
 
       toast.success("Takk for å sende skjemaet!");
+      form.reset();
+      setPcValue(0);
+      setFiler([]);
     } catch (err) {
       console.error(err);
       toast.error("Vennligst ta kontakt med oss, noe gikk galt.");
     }
   };
+
+  const pcValueChecker = (value) => {
+    const written = value.target.value;
+
+    if (written === "") {
+      setPcValue("");
+      return;
+    }
+
+    const maxPc = Math.min(antallPC, Math.max(0, Number(written)));
+    if (!Number.isNaN(maxPc)) {
+      setPcValue(maxPc);
+    }
+  };
+
   return (
     <div>
       <Toaster position="bottom-center" />
@@ -92,6 +114,8 @@ const Forum = () => {
               className="pcBoks inter"
               type="number"
               name="pcId"
+              value={pcValue}
+              onChange={pcValueChecker}
               required
               placeholder="PC-nummer"
               aria-label="PC-nummer"
