@@ -26,6 +26,7 @@ router.get("/", (req, res) => {
       ticketId: String(data.id),
       created: data.created,
       fag: data.fag,
+      pcNumber: data.pcNum,
       epost: data.epost,
       sentBy: data.sentBy,
       statusInfo: data.status,
@@ -59,6 +60,8 @@ router.get("/:id", (req, res) => {
       ticketId: String(ticketRow.id),
       created: ticketRow.created,
       fag: ticketRow.fag,
+      pcNumber: ticketRow.pcNum,
+
       epost: ticketRow.epost,
       sentBy: ticketRow.sentBy,
       statusInfo: ticketRow.status,

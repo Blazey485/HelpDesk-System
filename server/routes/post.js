@@ -35,6 +35,7 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
       navn,
       fag,
       epost,
+      pcId,
       tema,
       hastighet,
       beskrivelse,
@@ -49,6 +50,7 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
     const sentBy = navn?.trim();
     const topic = tema;
     const emergency = hastighet;
+    const pcNumber = pcId;
     const desc = beskrivelse?.trim();
     const created = new Date().toLocaleString("en-GB", {
       timeZone: "Europe/Oslo",
@@ -65,16 +67,19 @@ postJs.post("/", upload.array("bilde", 5), (req, res) => {
       });
     }
 
+    //names you defined inside the database.js
     const insert = db.prepare(`
-		INSERT INTO tickets (created, fag, sentBy, epost, status, topic, emergency, description, image)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ? )
+		INSERT INTO tickets (created, fag, sentBy, epost,	pcNum, status, topic, emergency, description, image)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?,? )
 		`);
 
+    //names you have defined here in post.js
     insert.run(
       created,
       fag,
       sentBy,
       epost,
+      pcNumber,
       "Ikke Åpnet",
       topic,
       emergency,

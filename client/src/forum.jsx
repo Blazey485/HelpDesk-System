@@ -3,6 +3,9 @@ import paperclip from "../../Bilder/paperclip.svg";
 import toast, { Toaster } from "react-hot-toast";
 import RuleBook from "./Component/RuleBook";
 
+//! ENDRE PÅ DETTE TALLET HVIS VI FÅR NYE PCERS/MISTER PCER
+const antallPC = 15;
+
 const Forum = () => {
   const [filer, setFiler] = useState([]);
 
@@ -82,6 +85,15 @@ const Forum = () => {
             name="epost"
             placeholder="Skole e-post"
             required
+          />
+
+          <input
+            type="number"
+            name="pcId"
+            required
+            placeholder="Hva er numberet på PC-en dette gjelder?"
+            min="0"
+            max={antallPC}
           />
 
           <select className="fag inter" name="fag" required>
