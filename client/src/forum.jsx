@@ -76,7 +76,7 @@ const Forum = () => {
     }
 
     const maxPc = Math.min(antallPC, Math.max(0, Number(written)));
-    if (!Number.isNaN(maxPc)) {
+    if (!Number.isNaN(maxPc) && Number.isInteger(maxPc)) {
       setPcValue(maxPc);
     }
   };
