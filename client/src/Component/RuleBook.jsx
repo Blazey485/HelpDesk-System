@@ -19,7 +19,8 @@ const RuleBook = () => {
         <ul className="list-disc pl-5">
           <li>
             Sjekk om spørsmålet ditt allerede er{" "}
-            <b>løst, sendt inn, eller blir jobbet med.</b>
+            <b>løst, sendt inn, eller blir jobbet med.</b> ={">"}{" "}
+            {/*TODO insert the link to admin here once the permission thing is done */}
           </li>
           <li>
             Skriv inn fullt navn og skole-e-post så vi kan kontakte deg tilbake.
