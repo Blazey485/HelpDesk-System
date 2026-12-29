@@ -69,6 +69,7 @@ const Forum = () => {
 
   const pcValueChecker = (value) => {
     const written = value.target.value;
+    console.log("written =", JSON.stringify(written));
 
     if (written === "") {
       setPcValue("");
@@ -112,7 +113,8 @@ const Forum = () => {
           <div className="PC inter">
             <input
               className="pcBoks inter"
-              type="number"
+              type="text"
+              inputMode="numeric"
               name="pcId"
               value={pcValue}
               onChange={pcValueChecker}
