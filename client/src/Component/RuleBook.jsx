@@ -10,11 +10,35 @@ const RuleBook = () => {
   
   */
   return (
-    <div className="max-w-40 min-w-0 flex text-white justify-center items-center">
-      <p>
-        alltid skjekk om ditt spørsmål er unik og helst ikke send inn noe som
-        har blitt <b>løst, sendt inn, eller jobbes med</b>
-      </p>
+    <div className="w-full flex-col min-w-0 flex text-white justify-center items-center">
+      <div className="popupWrapper bg-gray-300 text-black mb-4 rounded-2xl p-2">
+        <button className="bg-cyan-200 p-4 text-2xl cursor-pointer w-full">
+          se Regler
+        </button>
+
+        <ul className="list-disc pl-5">
+          <li>
+            Sjekk om spørsmålet ditt allerede er{" "}
+            <b>løst, sendt inn, eller blir jobbet med.</b>
+          </li>
+          <li>
+            Skriv inn fullt navn og skole-e-post så vi kan kontakte deg tilbake.
+          </li>
+          <li>Skiv inn PC-nummeret til maskinen problemet gjelder</li>
+          <li>
+            Beskriv problemet detaljert — hva som skjedde, og hva du har prøvd,
+            jo mer detaliert desto raskere kan vi løse problemet.
+          </li>
+          <li>
+            Last kun opp lokale bilder (ikke fra OneDrive/iCloud), maks 5
+            bilder.
+          </li>
+          <li>
+            For å fjerne vedlagde bilder kan du klikke på de for å fjerne
+            uønsket bilder.
+          </li>
+        </ul>
+      </div>
     </div>
   );
 };
