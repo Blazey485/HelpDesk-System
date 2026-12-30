@@ -1,7 +1,6 @@
 name: Format check
 on:
   pull_request:
-  push:
 jobs:
   prettier:
     runs-on: ubuntu-latest
