@@ -1,13 +1,6 @@
 import { useState } from "react";
 
 const RuleBook = () => {
-  /*- psudo code
-  1. 
-    Write a UL list (bullets) with short desc
-  
-  2. Make a long div that is popup saying "Viktig, les før du sender" and make it on click expand. 
-  */
-
   const [toggle, setToggle] = useState(false);
 
   return (
