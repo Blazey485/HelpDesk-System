@@ -34,6 +34,26 @@ For details on running the frontend and backend locally, see the
 2. **Pull requests:** Write a clear, detailed summary of what changed. If you
    get stuck describing it, catch me at school and walk me through it ✌️
 
+## Commit message rules
+
+Use Conventional Commits so commit history is easy to scan:
+
+- `fix`: Bug fixes or visual defects (example: `fix(modal): prevent corner clipping`)
+- `feat`: New features or user-facing capabilities (example: `feat(auth): add passkey login`)
+- `refactor`: Code changes that neither fix a bug nor add a feature
+- `style`: Formatting or visual CSS tweaks that do not change behavior (example: `style(card): round border radius`)
+- `chore`: Maintenance, build config, or dependency updates
+- `docs`: Documentation changes
+
+Format: `<type>(optional-scope): short imperative summary`
+<br>
+For a bug in styling, prefer `fix(ui): ...` or `fix(style): ...` over `style` alone so it stands out as a defect fix.
+
+### Examples
+
+- `feat(picture modal): added a close button`
+- `style(button): increase border radius`
+
 ## Before Pushing to a Branch
 
 - `npm install` in the repo root
