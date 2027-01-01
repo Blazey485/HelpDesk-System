@@ -25,34 +25,35 @@ cd ../server && npm install
 For details on running the frontend and backend locally, see the
 [README](./README.md#running-locally).
 
-## Rules
-
-1. **Naming:** Use `camelCase` for variables shared across multiple files.
-   - `helloWorld` ✅
-   - `HelloWorld` ❌
-   - `hello_world` ❌
-2. **Pull requests:** Write a clear, detailed summary of what changed. If you
-   get stuck describing it, catch me at school and walk me through it ✌️
-
 ## Commit message rules
 
-Use Conventional Commits so commit history is easy to scan:
+Use Conventional Commits so commit history is easy to scan.
 
-- `fix`: Bug fixes or visual defects (example: `fix(modal): prevent corner clipping`)
-- `feat`: New features or user-facing capabilities (example: `feat(auth): add passkey login`)
+Format: `<type>(<optional-scope>): <short imperative summary>`
+
+- `feat`: New features or user-facing capabilities (`feat(auth): add passkey login`)
+- `fix`: Bug fixes or visual defects (`fix(modal): prevent corner clipping`)
 - `refactor`: Code changes that neither fix a bug nor add a feature
-- `style`: Formatting or visual CSS tweaks that do not change behavior (example: `style(card): round border radius`)
-- `chore`: Maintenance, build config, or dependency updates
+- `style`: Formatting or non-behavioral CSS tweaks (`style(button): increase border radius`)
+- `chore`: Build config, maintenance, or dependency updates
 - `docs`: Documentation changes
+- `test`: Adding or updating tests
 
-Format: `<type>(optional-scope): short imperative summary`
-<br>
-For a bug in styling, prefer `fix(ui): ...` or `fix(style): ...` over `style` alone so it stands out as a defect fix.
+For a bug in styling, use `fix(ui): ...` or `fix(style): ...` instead of `style` so it shows up as a defect.
 
 ### Examples
 
-- `feat(picture modal): added a close button`
-- `style(button): increase border radius`
+- `feat(modal): add close button`
+- `fix(ui): prevent corner clipping`
+- `chore(deps): bump vite to 6.x`
+
+### Commit body (optional)
+
+Add a second `-m` flag for context, trade-offs, or why the change was needed:
+
+```bash
+git commit -m "feat(auth): add passkey login" -m "Adds WebAuthn sign-in behind the existing auth flow."
+```
 
 ## Before Pushing to a Branch
 
