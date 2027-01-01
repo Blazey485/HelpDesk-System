@@ -25,6 +25,15 @@ cd ../server && npm install
 For details on running the frontend and backend locally, see the
 [README](./README.md#running-locally).
 
+## Rules
+
+1. **Naming:** Use `camelCase` for variables shared across multiple files.
+   - `helloWorld` ✅
+   - `HelloWorld` ❌
+   - `hello_world` ❌
+2. **Pull requests:** Write a clear, detailed summary of what changed. If you
+   get stuck describing it, catch me at school and walk me through it ✌️
+
 ## Commit message rules
 
 Use Conventional Commits so commit history is easy to scan.
