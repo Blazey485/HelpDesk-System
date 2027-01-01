@@ -43,13 +43,15 @@ const TicketCard = ({
                 >
                   {data.forum?.emergency}
                 </span>
-                <span className="block mt-1 text-xs leading-tight">
+              </div>
+              <div className=" flex gap-15  p-2">
+                <span className=" block flex-8  text-xs leading-tight">
+                  Laget: {data.created}
+                </span>
+                <span className=" block flex-2  text-xs leading-tight bg-purple-50 rounded-md text-black items-center  p-1 ">
                   PC num: {data.pcNumber}
                 </span>
               </div>
-              <span className="block mt-1 text-xs leading-tight">
-                Laget: {data.created}
-              </span>
             </div>
 
             {""}
