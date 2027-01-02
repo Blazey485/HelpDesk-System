@@ -7,7 +7,7 @@ const RuleBook = () => {
     <div className="w-full flex-col min-w-0 flex text-white justify-center items-center">
       <div className="popupWrapper bg-gray-300 text-black mb-4 rounded-2xl p-2">
         <button
-          className="bg-cyan-200 p-4 text-2xl cursor-pointer w-full"
+          className="bg-cyan-200 p-4 text-2xl cursor-pointer w-full rounded-2xl"
           onClick={() => {
             setToggle(!toggle);
           }}
